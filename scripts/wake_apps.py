@@ -21,6 +21,9 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 PORTFOLIO = "https://daniel-livingston.streamlit.app/"
+# Pages whose first visit solves something. Opening them here fills the app's cache, so a visitor's first
+# load of the default view is instant instead of waiting on the solver (about 10 s for the planner).
+WARM_PAGES = [PORTFOLIO + "container-planner"]
 LOAD_LIMIT = 300  # seconds for one app to wake and draw; a cold start with a big install can take minutes
 WAKE_BUTTON = re.compile(r"get this app back up", re.IGNORECASE)
 
@@ -28,7 +31,7 @@ WAKE_BUTTON = re.compile(r"get this app back up", re.IGNORECASE)
 def app_urls() -> list[str]:
     curation = json.loads((Path(__file__).resolve().parent.parent / "projects.json").read_text(encoding="utf-8"))
     homepages = {p.get("homepage", "") for p in curation["projects"].values()}
-    return [PORTFOLIO] + sorted(h for h in homepages if ".streamlit.app" in h)
+    return [PORTFOLIO, *WARM_PAGES] + sorted(h for h in homepages if ".streamlit.app" in h)
 
 
 def visit(page, url: str) -> tuple[bool, str]:

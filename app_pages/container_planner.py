@@ -159,7 +159,11 @@ PLANS = {"Uses the forecast's error": True, "Plans to the point forecast": False
 
 def plan(name, cv, lost_cost, mile_cost, per_truck):
     flag = PLANS[name]
-    return NO_MOVES if flag is None else solve(cv, lost_cost, mile_cost, per_truck, flag)
+    if flag is None:
+        return NO_MOVES
+    # The point-forecast plan never looks at the forecast's error, so every error level shares one cached
+    # solve; without this the accuracy curve re-solved the same program eight times on each slider change.
+    return solve(cv if flag else 0.0, lost_cost, mile_cost, per_truck, flag)
 
 
 def rough(x):
