@@ -105,7 +105,7 @@ jobs:
           {
             echo "# Site doctor report, $(date -u '+%Y-%m-%d %H:%M UTC')"
             echo
-            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (main at ${GITHUB_SHA::7})"
+            echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }} (commit ${GITHUB_SHA::7})"
             echo
             echo "## Tests: ${{ steps.tests.outcome }}"
             if [ "${{ steps.tests.outcome }}" != "success" ]; then
