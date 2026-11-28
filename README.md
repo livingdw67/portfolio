@@ -58,7 +58,7 @@ Domains with their own colour: `Applied AI`, `Energy & industry`, `Finance`, `Cu
 
    A fine-grained token with read-only access to public repositories is enough.
 
-Free apps go to sleep after about 12 hours without a visitor, and the next visitor gets a wake-up page instead of the app. The **Keep the apps awake** workflow (`.github/workflows/keep-awake.yml`) runs `scripts/wake_apps.py` every 6 hours. It opens the portfolio and every `streamlit.app` homepage in `projects.json` in a headless browser, wakes any that are asleep, and fails if one doesn't load or shows an exception, so a failed-run email from GitHub means a demo is broken. Run it by hand from the Actions tab. GitHub pauses scheduled workflows in a repo with no commits for 60 days; turn it back on there if that happens.
+Free apps go to sleep after about 12 hours without a visitor, and the next visitor gets a wake-up page instead of the app. The **Keep the apps awake** workflow (`.github/workflows/keep-awake.yml`) runs `scripts/wake_apps.py` every 6 hours. It opens the portfolio, the container planner (so its default plan is already solved for the next visitor) and every `streamlit.app` homepage in `projects.json` in a headless browser, wakes any that are asleep, and fails if one doesn't load or shows an exception, so a failed-run email from GitHub means a demo is broken. Run it by hand from the Actions tab. GitHub pauses scheduled workflows in a repo with no commits for 60 days; turn it back on there if that happens.
 
 ## Run locally
 
@@ -66,6 +66,8 @@ Free apps go to sleep after about 12 hours without a visitor, and the next visit
 pip install -r requirements.txt
 streamlit run streamlit_app.py
 ```
+
+Tests: `pip install pytest && pytest -q`. `tests/test_ask.py` checks the Ask page's quotes and sources; `tests/test_pages.py` opens every page in Streamlit's AppTest and clicks every button, pill and select on it, each in a fresh session (about a minute).
 
 ## Personalise
 

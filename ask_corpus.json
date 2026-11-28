@@ -141,7 +141,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "What's here",
-   "text": "Agent: explains forecasts and re-plans staffing through an AI gateway, with a streaming API and a 30-question eval suite (agent/). Forecast, scenario and optimizer code is written as plain functions with clear inputs and outputs, so the agent calls the same code as agent tools.",
+   "text": "Agent: explains forecasts and re-plans staffing through an AI gateway, with a streaming API and a 30-question eval suite (agent/). Operations: failure emails and timeouts on the jobs, a daily watchdog outside Databricks that opens a GitHub issue when a job stops or a table goes stale, and a deploy after every merge (Operations). Forecast, scenario and optimizer code is written as plain functions with clear inputs and outputs, so the agent calls the same code as agent tools.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#whats-here"
   },
   {
@@ -173,7 +173,15 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Features",
-   "text": "Weather: Open-Meteo (CC BY 4.0) observed history from 2018 plus a 16-day forecast. Beyond 16 days there is no weather row. First look, Universal Studios Florida, average daily crowd score (measured days, 2018-2026): Days; Avg score; Days. All; 50.8; 2,932. Weekends; 58.4; 839. Easter week; 84.3; 70. Winter break; 81.8; 148. Thanksgiving week; 74.8; 72. Holiday weekends; 73.1; 188. Florida spring break window; 67.7; 121. Halloween Horror Nights season; 40.0; 476. September-October, no HHN; 42.9; 82. 1+ inch of rain; 43.4; 90. Since Epic Universe opened; 42.7; 518. Easter week beats Florida's own spring break: the crowd is national, not local. HHN doesn't lift the daytime score.",
+   "text": "Weather: Open-Meteo (CC BY 4.0) observed history from 2018 plus a 16-day forecast. Beyond 16 days there is no weather row. First look, Universal Studios Florida, average daily crowd score (measured days, 2018-2026): All; Avg score: 50.8; Days: 2,932. Weekends; Avg score: 58.4; Days: 839. Easter week; Avg score: 84.3; Days: 70. Winter break; Avg score: 81.8; Days: 148. Thanksgiving week; Avg score: 74.8; Days: 72. Holiday weekends; Avg score: 73.1; Days: 188. Florida spring break window; Avg score: 67.7; Days: 121. Halloween Horror Nights season; Avg score: 40.0; Days: 476. September-October, no HHN; Avg score: 42.9; Days: 82. 1+ inch of rain; Avg score: 43.4; Days: 90. Since Epic Universe opened; Avg score: 42.7; Days: 518.",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#features"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Features",
+   "text": "Easter week beats Florida's own spring break: the crowd is national, not local. HHN doesn't lift the daytime score.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#features"
   },
   {
@@ -181,7 +189,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Forecast",
-   "text": "One LightGBM model for all parks predicts the daily crowd score. Backtest: for each test year, train on every earlier day and score that year (mean absolute error, 0-100 scale, all parks): Method; 2023; 2024; 2025; 2026. Baseline: park x month x weekday mean; 20.4; 17.0; 19.2; 24.2. Baseline: same weekday last year; 16.7; 18.1; 18.4; 21.9. LightGBM: calendar; 15.9; 12.4; 16.2; 18.8. LightGBM: calendar + park hours; 17.2; 13.7; 16.1; 19.3. LightGBM: calendar + hours + weather; 16.5; 13.4; 15.9; 18.9. What this says: The target is noisy. The score moves 14-17 points day to day at Universal Studios and Islands of Adventure. With each park-year's average bias removed, the error is 11-14, close to that floor.",
+   "text": "One LightGBM model for all parks predicts the daily crowd score. Backtest: for each test year, train on every earlier day and score that year (mean absolute error, 0-100 scale, all parks): Baseline: park x month x weekday mean; 2023: 20.4; 2024: 17.0; 2025: 19.2; 2026: 24.2. Baseline: same weekday last year; 2023: 16.7; 2024: 18.1; 2025: 18.4; 2026: 21.9. LightGBM: calendar; 2023: 15.9; 2024: 12.4; 2025: 16.2; 2026: 18.8. LightGBM: calendar + park hours; 2023: 17.2; 2024: 13.7; 2025: 16.1; 2026: 19.3. LightGBM: calendar + hours + weather; 2023: 16.5; 2024: 13.4; 2025: 15.9; 2026: 18.9. What this says: The target is noisy. The score moves 14-17 points day to day at Universal Studios and Islands",
    "url": "https://github.com/livingdw67/park-crowd-forecast#forecast"
   },
   {
@@ -189,7 +197,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Forecast",
-   "text": "Correlation with actuals is about 0.77, and weekly averages are off by 8-13 points. Most of the rest is level shifts. 2025 overpredicted Universal Studios by 11 points: models trained before 2025 had never seen Epic Universe open. Epic itself is overpredicted by 20 in 2026, as its score fell sharply after its opening year. Hours and weather add nothing measurable, so production uses calendar features only, which also works at any horizon. Weighting recent days more (half-lives of 180 to 730 days) didn't help. train-forecast (Mondays) reruns the backtest into MLflow, retrains on all days, and registers workspace.parks.crowd_forecast with the champion alias. daily-features scores the next 90 days into crowd_forecast (latest) and crowd_forecast_history (every run, for tracking accuracy later), next to queue-times' own forecast where they publish one.",
+   "text": "of Adventure. With each park-year's average bias removed, the error is 11-14, close to that floor. Correlation with actuals is about 0.77, and weekly averages are off by 8-13 points. Most of the rest is level shifts. 2025 overpredicted Universal Studios by 11 points: models trained before 2025 had never seen Epic Universe open. Epic itself is overpredicted by 20 in 2026, as its score fell sharply after its opening year. Hours and weather add nothing measurable, so production uses calendar features only, which also works at any horizon. Weighting recent days more (half-lives of 180 to 730 days) didn't help. train-forecast (Mondays) reruns the backtest into MLflow, retrains on all days, and registers workspace.parks.crowd_forecast with the champion alias. daily-features scores the next 90 days",
    "url": "https://github.com/livingdw67/park-crowd-forecast#forecast"
   },
   {
@@ -197,7 +205,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Forecast",
-   "text": "Tuning. tune-forecast (on demand, 10_tune_forecast.py) runs an Optuna search over LightGBM's settings and the calendar feature groups, scored on 2023-2024 only, with each trial a nested MLflow run and weak trials stopped after their first year. It then looks once at 2025 onward, which the search never saw, against the settings production uses, and registers the refit as crowd_forecast@challenger. The challenger becomes @champion only if a paired block bootstrap puts the whole 95% interval for its error difference below zero. Every run is logged to forecast_settings, and train-forecast retrains with the latest promoted settings, so a promotion survives the weekly retrain. Study; Trials; MAE 2023-2024 (tuned on); MAE 2025-2026 (unseen) vs production; 95% interval; Promoted.",
+   "text": "into crowd_forecast (latest) and crowd_forecast_history (every run, for tracking accuracy later), next to queue-times' own forecast where they publish one. Tuning. tune-forecast (on demand, 10_tune_forecast.py) runs an Optuna search over LightGBM's settings and the calendar feature groups, scored on 2023-2024 only, with each trial a nested MLflow run and weak trials stopped after their first year. It then looks once at 2025 onward, which the search never saw, against the settings production uses, and registers the refit as crowd_forecast@challenger. The challenger becomes @champion only if a paired block bootstrap puts the whole 95% interval for its error difference below zero. Every run is logged to forecast_settings, and train-forecast retrains with the latest promoted settings, so a promotion survives the weekly retrain.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#forecast"
   },
   {
@@ -205,7 +213,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Forecast",
-   "text": "2026-10-22 (first study, Assistant notebook); 100; 13.81 vs 14.14; 17.39 vs 17.49; -0.42 to +0.18; no. 2026-11-02 (tune-forecast); 60 (21 stopped early); 13.92 vs 14.14; 17.50 vs 17.52; -0.30 to +0.24; no. Tuning buys about 0.3 points on the years it tunes on and nothing reliable on years it hasn't seen: the error sits near the score's own day-to-day noise, so better features or a better target are the way forward, not settings. The public app's model lab can load the first study's best settings to check this live, and marks them on its sliders next to bands showing where the second study's 10 best trials landed. daily_crowd_index is the transparent alternative: average posted wait across open rides between",
+   "text": "2026-10-22 (first study, Assistant notebook); Trials: 100; MAE 2023-2024 (tuned on): 13.81 vs 14.14; MAE 2025-2026 (unseen) vs production: 17.39 vs 17.49; 95% interval: -0.42 to +0.18; Promoted: no. 2026-11-02 (tune-forecast); Trials: 60 (21 stopped early); MAE 2023-2024 (tuned on): 13.92 vs 14.14; MAE 2025-2026 (unseen) vs production: 17.50 vs 17.52; 95% interval: -0.30 to +0.24; Promoted: no. Tuning buys about 0.3 points on the years it tunes on and nothing reliable on years it hasn't seen: the error sits near the score's own day-to-day noise, so better features or a better target are the way forward, not settings. The public app's model lab can load the first study's best settings to check this live, and",
    "url": "https://github.com/livingdw67/park-crowd-forecast#forecast"
   },
   {
@@ -213,7 +221,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Forecast",
-   "text": "11am and 5pm, without single-rider lines and Halloween Horror Nights houses. It needs a few weeks of hourly data before it can be compared with the queue-times score.",
+   "text": "marks them on its sliders next to bands showing where the second study's 10 best trials landed. daily_crowd_index is the transparent alternative: average posted wait across open rides between 11am and 5pm, without single-rider lines and Halloween Horror Nights houses. It needs a few weeks of hourly data before it can be compared with the queue-times score.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#forecast"
   },
   {
@@ -261,7 +269,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Epic Universe impact study",
-   "text": "Code: causal.py (tested on simulated data with a known effect) and 09_epic_impact_study.py. The weekly comparison-calendar-ingest job refreshes the comparison parks and reruns the study into epic_impact_summary and epic_impact_gaps. Results (crowd score points, range across both methods and three comparison groups): Park; Effect after opening; % of pre-Epic level; Fake 2024 opening; Placebo p-value. Universal Studios Florida; -12 to -18; -20% to -30%; +0.2 / +1.0; 0.17 to 0.38. Islands of Adventure; -2 to -9; -4% to -16%; -3.2 / -3.1; 0.33 to 0.88. Both, averaged; -7 to -14; -12% to -24%; -1.5 / -0.7; 0.17 to 0.67. What this says: Universal Studios Florida dropped when Epic opened and stayed down. It tracked its comparison",
+   "text": "Code: causal.py (tested on simulated data with a known effect) and 09_epic_impact_study.py. The weekly comparison-calendar-ingest job refreshes the comparison parks and reruns the study into epic_impact_summary and epic_impact_gaps. Results (crowd score points, range across both methods and three comparison groups): Universal Studios Florida; Effect after opening: -12 to -18; % of pre-Epic level: -20% to -30%; Fake 2024 opening: +0.2 / +1.0; Placebo p-value: 0.17 to 0.38. Islands of Adventure; Effect after opening: -2 to -9; % of pre-Epic level: -4% to -16%; Fake 2024 opening: -3.2 / -3.1; Placebo p-value: 0.33 to 0.88. Both, averaged; Effect after opening: -7 to -14; % of pre-Epic level: -12% to -24%; Fake 2024 opening: -1.5 / -0.7; Placebo p-value: 0.17 to 0.67. What this says:",
    "url": "https://github.com/livingdw67/park-crowd-forecast#epic-universe-impact-study"
   },
   {
@@ -269,7 +277,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Epic Universe impact study",
-   "text": "within 2 points a year from 2022 to 2024, fell about 7 points below it for the rest of 2025, and 15-20 points below in 2026. No dip before the opening, so this isn't people delaying trips. Islands of Adventure shows no clear effect. It was already slipping before Epic (summer 2024, matching its 5.5% attendance drop that year), and its post-opening gaps swing both ways. Not statistically conclusive. With seven comparison parks, the smallest possible placebo p-value is 1/8. Disneyland alone moved -21 points as a placebo, for reasons of its own. Without the Disneyland parks, Universal Studios' drop is larger than every placebo's. Disney World and the other Orlando parks: inconclusive. The comparison parks can't reproduce",
+   "text": "Universal Studios Florida dropped when Epic opened and stayed down. It tracked its comparison within 2 points a year from 2022 to 2024, fell about 7 points below it for the rest of 2025, and 15-20 points below in 2026. No dip before the opening, so this isn't people delaying trips. Islands of Adventure shows no clear effect. It was already slipping before Epic (summer 2024, matching its 5.5% attendance drop that year), and its post-opening gaps swing both ways. Not statistically conclusive. With seven comparison parks, the smallest possible placebo p-value is 1/8. Disneyland alone moved -21 points as a placebo, for reasons of its own. Without the Disneyland parks, Universal Studios' drop is larger than every placebo's.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#epic-universe-impact-study"
   },
   {
@@ -277,7 +285,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Epic Universe impact study",
-   "text": "Disney's pre-opening path (monthly misses of 5-12 points against 3 for Universal Studios), and the two methods disagree (Magic Kingdom -17 vs -7). SeaWorld Orlando, Legoland Florida and Epcot come out near zero. A crowd score is not headcount. It is built from wait times, and lines shrink faster than crowds when rides run near capacity, so a 25% lower score likely means a smaller drop in visitors. That fits Comcast's comment that Epic took fewer visitors from the older parks than it expected. The 2025 TEA/AECOM attendance report, when published, is the check. The synthetic control leans on Legoland California (60-90% weight). The simple-average difference-in-differences doesn't, and gives a similar answer.",
+   "text": "Disney World and the other Orlando parks: inconclusive. The comparison parks can't reproduce Disney's pre-opening path (monthly misses of 5-12 points against 3 for Universal Studios), and the two methods disagree (Magic Kingdom -17 vs -7). SeaWorld Orlando, Legoland Florida and Epcot come out near zero. A crowd score is not headcount. It is built from wait times, and lines shrink faster than crowds when rides run near capacity, so a 25% lower score likely means a smaller drop in visitors. That fits Comcast's comment that Epic took fewer visitors from the older parks than it expected. The 2025 TEA/AECOM attendance report, when published, is the check. The synthetic control leans on Legoland California (60-90% weight). The simple-average difference-in-differences doesn't, and gives a similar answer.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#epic-universe-impact-study"
   },
   {
@@ -301,7 +309,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "App",
-   "text": "Deploy and start (Free Edition stops an app 24 hours after it starts; rerun to restart): After the first deploy, give the app's service principal read access (its client id is in databricks apps get park-crowds): Run it locally against the workspace, from databricks/ so the theme in .streamlit/ applies: ortools==9.11 needs protobuf 5.26, so the app pins databricks-sdk==0.72.0, the newest release that allows it (databricks/requirements.txt).",
+   "text": "Deploy and start (Free Edition stops an app 24 hours after it starts; rerun to restart): After the first deploy, give the app's service principal read access (its client id is in databricks apps get park-crowds): Run it locally against the workspace, from databricks/ so the theme in .streamlit/ applies, with the project venv active (Local development): ortools==9.11 needs protobuf 5.26, so the app pins databricks-sdk==0.72.0, the newest release that allows it (databricks/requirements.txt).",
    "url": "https://github.com/livingdw67/park-crowd-forecast#app"
   },
   {
@@ -333,7 +341,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Public app",
-   "text": "settings and scores them only on 2025-2026, the years the tuning never saw. Each slider shows those settings as a violet tick and a suggested band: the range the 10 best of the tune-forecast job's 60 trials covered (exported from MLflow; export_data.py --trials-only refreshes just that file). Crowd explorer: every measured day since 2018 as a calendar per park and year. Click a day to see which feature groups pushed its estimate up or down (SHAP values), plus the next 90 days' forecast. Epic Universe impact: rerun the impact study live: pick the park, method, comparison parks and before period, or fake the opening a year early, and the estimate, placebo test and weights update. Refresh the snapshot with .venv\\Scripts\\python public_app\\scripts\\export_data.py (needs the",
+   "text": "settings and scores them only on 2025-2026, the years the tuning never saw. Each slider shows those settings as a violet tick and a suggested band: the range the 10 best of the tune-forecast job's 60 trials covered (exported from MLflow; export_data.py --trials-only refreshes just that file). Crowd explorer: every measured day since 2018 as a calendar per park and year. Click a day to see which feature groups pushed its estimate up or down (SHAP values), plus the next 90 days' forecast. Epic Universe impact: rerun the impact study live: pick the park, method, comparison parks and before period, or fake the opening a year early, and the estimate, placebo test and weights update. Refresh the snapshot with python public_app/scripts/export_data.py (needs the",
    "url": "https://github.com/livingdw67/park-crowd-forecast#public-app"
   },
   {
@@ -343,6 +351,14 @@
    "section": "Public app",
    "text": "Databricks CLI login); pushing it to main redeploys the hosted app. It runs on Streamlit Community Cloud from this repo with public_app/streamlit_app.py as the main file and Python 3.11.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#public-app"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Local development",
+   "text": "Both test suites run on every push and pull request (tests.yml). The agent has its own requirements and tests; see agent/README.md.",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#local-development"
   },
   {
    "key": "park-crowd-forecast",
@@ -359,6 +375,30 @@
    "section": "Databricks",
    "text": "raw_files volume and merges parsed rows into raw_wait_times, keyed on ride and last_updated.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#databricks"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Operations",
+   "text": "What keeps the pipeline running, and how you find out when it isn't: Failure emails. The daily and weekly jobs email the deploying user when a run fails or exceeds its timeout (each job has one, a few times its typical run). The hourly wait-time ingest has no email, so an outage doesn't send one an hour; the watchdog reports it once a day instead. Watchdog outside Databricks (ops/watchdog.py, watchdog.yml). A check inside Databricks can't report a scheduler that has stopped, since it stops with it. In November 2026 no job ran for five days while every schedule still read UNPAUSED. So a GitHub Actions job asks the Databricks REST API once a day (10:30am Eastern): Has each scheduled job succeeded within its limit?",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#operations"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Operations",
+   "text": "Has the scheduler itself started a run within that limit? This separates \"stopped\" from \"failing\", and a manual rerun doesn't hide a stopped scheduler. Are the tables fresh, and did the wait-time ingest write a normal day's volume (at least half the 14-day median)? A problem opens an issue labeled watchdog (or comments on the open one) and fails the run, so GitHub emails about it. The next clean run closes the issue. Run on the November outage, it reported four jobs not firing, the crowd calendar 5 days stale and wait-time volume at 8% of a normal day. Deploy on merge (deploy.yml). After the tests pass on main, the bundle is deployed, so a merged fix can't sit undeployed. (The Open-Meteo rate-limit fix did, for 13 days, while",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#operations"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Operations",
+   "text": "daily-features kept failing on HTTP 429.) Both workflows need two repository secrets: DATABRICKS_HOST (the workspace URL) and DATABRICKS_TOKEN (a personal access token). When the token expires, the watchdog reports an HTTP 403 rather than going quiet. Run the watchdog locally with the same two variables set: python ops/watchdog.py.",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#operations"
   },
   {
    "key": "cmapss-predictive-maintenance",
@@ -389,7 +429,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Results",
-   "text": "Engines are split 60/20/20 into train, validation and test. Thresholds are chosen on validation engines to maximize F2 (recall weighted four times precision, because a missed failure costs far more than an early inspection); test engines are scored once. Model; Recall; Precision; F2. Early Warning (≤ 50 cycles); 0.917; 0.679; 0.857. Critical Action (≤ 15 cycles); 0.908; 0.636; 0.837. Class imbalance: manual SMOTE, 6x undersampling and scale_pos_weight land within about 0.01 F2 of each other, so the simplest option (scale_pos_weight) is used. Better inputs beat deep learning: normalizing sensors within each operating condition and giving the model 14 sensors with 30 cycles of history lifts XGBoost to 0.931 F2. A graph neural network on the same inputs ties it (below).",
+   "text": "Engines are split 60/20/20 into train, validation and test. Thresholds are chosen on validation engines to maximize F2 (recall weighted four times precision, because a missed failure costs far more than an early inspection); test engines are scored once. Early Warning (≤ 50 cycles); Recall: 0.917; Precision: 0.679; F2: 0.857. Critical Action (≤ 15 cycles); Recall: 0.908; Precision: 0.636; F2: 0.837. Class imbalance: manual SMOTE, 6x undersampling and scale_pos_weight land within about 0.01 F2 of each other, so the simplest option (scale_pos_weight) is used. Better inputs beat deep learning: normalizing sensors within each operating condition and giving the model 14 sensors with 30 cycles of history lifts XGBoost to 0.931 F2. A graph neural network on the same inputs ties it (below).",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#results"
   },
   {
@@ -437,7 +477,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Semantic layer: governed fleet metrics",
-   "text": "Metrics: engine count, mean/median/min/max time to failure and its spread, cycles flown, share of cycles in the early-warning and critical windows, average sensor readings, and HPC/LPT temperature rise from the first 20 cycles to the critical window. Business logic from the deployed models: the health_stage dimension uses the classifiers' horizons (RUL ≤ 50 early warning, ≤ 15 critical action), so a question asked in plain English uses the same definitions as the deployed models. Context for natural-language queries: synonyms (MTTF, T30, failure mode), descriptions with units, and SQL-generation instructions warning that raw sensor levels are not comparable across operating conditions. Operating conditions; Fault modes; Engines; MTTF (cycles); Shortest life; HPC temp rise (°R). Single; HPC; 100; 206.3; 128; 13.7. Single; HPC + fan; 100; 247.2; 145; 15.6.",
+   "text": "Metrics: engine count, mean/median/min/max time to failure and its spread, cycles flown, share of cycles in the early-warning and critical windows, average sensor readings, and HPC/LPT temperature rise from the first 20 cycles to the critical window. Business logic from the deployed models: the health_stage dimension uses the classifiers' horizons (RUL ≤ 50 early warning, ≤ 15 critical action), so a question asked in plain English uses the same definitions as the deployed models. Context for natural-language queries: synonyms (MTTF, T30, failure mode), descriptions with units, and SQL-generation instructions warning that raw sensor levels are not comparable across operating conditions. Single; Fault modes: HPC; Engines: 100; MTTF (cycles): 206.3; Shortest life: 128; HPC temp rise (°R): 13.7.",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#semantic-layer-governed-fleet-metrics"
   },
   {
@@ -445,7 +485,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Semantic layer: governed fleet metrics",
-   "text": "Six; HPC; 260; 206.8; 128; 11.7. Six; HPC + fan; 249; 246.0; 128; 7.9. MTTF splits by fault mode, not by operating conditions, matching the Weibull log-rank results above. Checked, reported and served to agents: Reconciliation: 12_validate_metrics.py recomputes every metric with hand-written SQL on STAGING, below anything the view reads. All 80 values (16 metrics × fleet and 4 datasets) match, a deliberate one-cycle threshold error is caught, and a Weibull fit lands within 0.6% of the view's MTTF. Exits non-zero on any mismatch. Report: streamlit_app/fleet_report.py is a Streamlit in Snowflake app that reads only from the view. 13_deploy_fleet_report.py runs every app query, filtered and unfiltered, before deploying.",
+   "text": "Single; Fault modes: HPC + fan; Engines: 100; MTTF (cycles): 247.2; Shortest life: 145; HPC temp rise (°R): 15.6. Six; Fault modes: HPC; Engines: 260; MTTF (cycles): 206.8; Shortest life: 128; HPC temp rise (°R): 11.7. Six; Fault modes: HPC + fan; Engines: 249; MTTF (cycles): 246.0; Shortest life: 128; HPC temp rise (°R): 7.9. MTTF splits by fault mode, not by operating conditions, matching the Weibull log-rank results above. Checked, reported and served to agents: Reconciliation: 12_validate_metrics.py recomputes every metric with hand-written SQL on STAGING, below anything the view reads. All 80 values (16 metrics × fleet and 4 datasets) match, a deliberate one-cycle threshold error is caught, and a Weibull fit lands within 0.6% of the view's MTTF. Exits non-zero on any mismatch.",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#semantic-layer-governed-fleet-metrics"
   },
   {
@@ -453,7 +493,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Semantic layer: governed fleet metrics",
-   "text": "Cortex Analyst eval: 14_eval_cortex_analyst.py asks 25 questions 3 times each and scores the returned rows against independent SQL: 75/75 correct. The first pass found a real modeling flaw: a filter value of 'Single (sea level)' that the model queried as 'Single'. The fix went into the view. A second set of 200 new questions, with ground truth from STAGING rather than the view, scored 594/600 (99.0%) over 3 runs each. Most misses were Cortex returning both numbers in a comparison without subtracting them, fixed with one sentence in the view's instructions.",
+   "text": "Report: streamlit_app/fleet_report.py is a Streamlit in Snowflake app that reads only from the view. 13_deploy_fleet_report.py runs every app query, filtered and unfiltered, before deploying. Cortex Analyst eval: 14_eval_cortex_analyst.py asks 25 questions 3 times each and scores the returned rows against independent SQL: 75/75 correct. The first pass found a real modeling flaw: a filter value of 'Single (sea level)' that the model queried as 'Single'. The fix went into the view. A second set of 200 new questions, with ground truth from STAGING rather than the view, scored 594/600 (99.0%) over 3 runs each. Most misses were Cortex returning both numbers in a comparison without subtracting them, fixed with one sentence in the view's instructions.",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#semantic-layer-governed-fleet-metrics"
   },
   {
@@ -493,7 +533,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Graph neural network: sensors as a graph",
-   "text": "None: self-loops only, so no message passing (ablation) Held-out test engines; GNN rows are mean ± std over 3 seeds: Model; Early Warning F2; Critical Action F2; RUL RMSE (cycles). XGBoost, original 8 features; 0.857; 0.837; n/a. XGBoost, same inputs as GNN (flattened); 0.931; 0.929; 14.24. GNN, no edges; 0.930 ± 0.002; 0.933 ± 0.000; 14.93 ± 0.10. GNN, correlation graph; 0.931 ± 0.001; 0.934 ± 0.001; 14.37 ± 0.16. GNN, physics graph; 0.930 ± 0.002; 0.934 ± 0.002; 14.30 ± 0.30. GNN, fully connected; 0.929 ± 0.003; 0.936 ± 0.003; 14.61 ± 0.21.",
+   "text": "None: self-loops only, so no message passing (ablation) Held-out test engines; GNN rows are mean ± std over 3 seeds: XGBoost, original 8 features; Early Warning F2: 0.857; Critical Action F2: 0.837; RUL RMSE (cycles): n/a. XGBoost, same inputs as GNN (flattened); Early Warning F2: 0.931; Critical Action F2: 0.929; RUL RMSE (cycles): 14.24. GNN, no edges; Early Warning F2: 0.930 ± 0.002; Critical Action F2: 0.933 ± 0.000; RUL RMSE (cycles): 14.93 ± 0.10. GNN, correlation graph; Early Warning F2: 0.931 ± 0.001; Critical Action F2: 0.934 ± 0.001; RUL RMSE (cycles): 14.37 ± 0.16. GNN, physics graph; Early Warning F2: 0.930 ± 0.002; Critical Action F2: 0.934 ± 0.002; RUL RMSE (cycles): 14.30 ± 0.30.",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#graph-neural-network-sensors-as-a-graph"
   },
   {
@@ -501,7 +541,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Graph neural network: sensors as a graph",
-   "text": "Better inputs did most of the work. Normalizing sensors within each operating condition, using 14 sensors instead of 3, and giving the model 30 cycles of history lifts XGBoost from 0.857 to 0.931 F2 (Early Warning) and from 0.837 to 0.929 (Critical Action), with no deep learning at all. The GNN ties a strong XGBoost; it does not beat it. On identical inputs, the GNN matches Early Warning F2 and edges Critical Action by about 0.005 F2, trading some precision (0.79 vs 0.81) for recall (0.98 vs 0.96). RUL error is the same within noise (14.30 vs 14.24).",
+   "text": "GNN, fully connected; Early Warning F2: 0.929 ± 0.003; Critical Action F2: 0.936 ± 0.003; RUL RMSE (cycles): 14.61 ± 0.21. Better inputs did most of the work. Normalizing sensors within each operating condition, using 14 sensors instead of 3, and giving the model 30 cycles of history lifts XGBoost from 0.857 to 0.931 F2 (Early Warning) and from 0.837 to 0.929 (Critical Action), with no deep learning at all. The GNN ties a strong XGBoost; it does not beat it. On identical inputs, the GNN matches Early Warning F2 and edges Critical Action by about 0.005 F2, trading some precision (0.79 vs 0.81) for recall (0.98 vs 0.96). RUL error is the same within noise (14.30 vs 14.24).",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#graph-neural-network-sensors-as-a-graph"
   },
   {
@@ -525,7 +565,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Graph neural network: sensors as a graph",
-   "text": "NASA benchmark. RMSE (cycles) on the official test trajectories, scored at each engine's last cycle against true RUL capped at 130. One model is trained on all four datasets pooled (425 engines), not tuned per dataset, and the official test set was never used for any choice. Model; FD001; FD002; FD003; FD004. XGBoost, same inputs; 13.2; 14.6; 15.7; 15.9. GNN, no edges; 14.3; 15.1; 15.1; 16.1. GNN, physics graph; 14.8; 15.1; 14.8; 15.3. GNN, correlation graph; 14.8; 15.3; 15.2; 15.2. Raw results for every seed, including recall, precision, PR-AUC, thresholds and the NASA asymmetric score.",
+   "text": "NASA benchmark. RMSE (cycles) on the official test trajectories, scored at each engine's last cycle against true RUL capped at 130. One model is trained on all four datasets pooled (425 engines), not tuned per dataset, and the official test set was never used for any choice. XGBoost, same inputs; FD001: 13.2; FD002: 14.6; FD003: 15.7; FD004: 15.9. GNN, no edges; FD001: 14.3; FD002: 15.1; FD003: 15.1; FD004: 16.1. GNN, physics graph; FD001: 14.8; FD002: 15.1; FD003: 14.8; FD004: 15.3. GNN, correlation graph; FD001: 14.8; FD002: 15.3; FD003: 15.2; FD004: 15.2. Raw results for every seed, including recall, precision, PR-AUC, thresholds and the NASA asymmetric score.",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#graph-neural-network-sensors-as-a-graph"
   },
   {
@@ -549,7 +589,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Databricks port: Delta, MLflow and Unity Catalog",
-   "text": "The public Ask the Fleet app runs on this layer. Questions go to a Databricks Genie space over the metric views, carrying the Cortex Analyst instructions over unchanged. Genie runs its SQL as a service principal that can only read the metric views and write to the question log. The report tab is served from a snapshot of the metric views' own query results, so it uses no compute and keeps working when the Free Edition daily quota runs out. setup_public_demo.py creates the service principal, grants and Genie space, and export_report_snapshot.py refreshes the snapshot. Engine-level check on the NASA test engines, which played no part in training or model selection: Model; Recall; Precision. Early Warning (RUL ≤ 50); 0.952; 0.720. Critical Action (RUL ≤ 15); 0.912; 0.689.",
+   "text": "The public Ask the Fleet app runs on this layer. Questions go to a Databricks Genie space over the metric views, carrying the Cortex Analyst instructions over unchanged. Genie runs its SQL as a service principal that can only read the metric views and write to the question log. The report tab is served from a snapshot of the metric views' own query results, so it uses no compute and keeps working when the Free Edition daily quota runs out. setup_public_demo.py creates the service principal, grants and Genie space, and export_report_snapshot.py refreshes the snapshot. Engine-level check on the NASA test engines, which played no part in training or model selection: Early Warning (RUL ≤ 50); Recall: 0.952; Precision: 0.720. Critical Action (RUL ≤ 15); Recall: 0.912; Precision: 0.689.",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#databricks-port-delta-mlflow-and-unity-catalog"
   },
   {
@@ -557,7 +597,7 @@
    "kind": "project",
    "source": "Predictive Maintenance on a Governed Semantic Layer",
    "section": "Databricks port: Delta, MLflow and Unity Catalog",
-   "text": "Action; Engines; Avg. true RUL; Truly ≤ 50; Truly ≤ 15. Immediate action required; 135; 16.6; 129; 93. Schedule maintenance; 169; 54.4; 90; 9. Normal operations; 403; 114.5; 11; 0. The workspace host comes from the CLI profile, so log in once first:",
+   "text": "Immediate action required; Engines: 135; Avg. true RUL: 16.6; Truly ≤ 50: 129; Truly ≤ 15: 93. Schedule maintenance; Engines: 169; Avg. true RUL: 54.4; Truly ≤ 50: 90; Truly ≤ 15: 9. Normal operations; Engines: 403; Avg. true RUL: 114.5; Truly ≤ 50: 11; Truly ≤ 15: 0. The workspace host comes from the CLI profile, so log in once first:",
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#databricks-port-delta-mlflow-and-unity-catalog"
   },
   {
@@ -573,7 +613,7 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "Summary",
-   "text": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 test questions right and refused every off-topic and prompt-injection attempt. Built with LangGraph, RAG, FastAPI, Streamlit, Docker.",
+   "text": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, then 82% of the 300 held-out questions in a harder 400-question test, which showed where it's weakest: comparisons (42%) and false premises (67%). It handled every off-topic and prompt-injection attempt in both tests. Built with LangGraph, RAG, FastAPI, Streamlit, Docker.",
    "url": "https://github.com/livingdw67/michelin-rag"
   },
   {
@@ -597,7 +637,7 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "Results",
-   "text": "41 hand-checked questions, run 3 times with every guardrail enabled (LLM steps are not fully deterministic). Per-question results: eval/results.md. Metric; Mean; Range. Answer accuracy (35 answerable questions); 98%; 94–100%. Correct evidence retrieved; 100%; 100%. Correct evidence cited; 99%; 97–100%. Unanswerable, off-topic, prompt-injection, and false-premise questions handled correctly; 100%; 100%. Median latency; 5.8 s. The set covers financial figures, leadership, workforce, and strategy for all four companies; cross-company and multi-metric comparisons; calculations (margins, growth rates, differences); a parent-company vs. group distinction; questions the reports can't answer; off-topic requests; a prompt-injection attempt; and a false premise (\"Michelin's sales were €99 billion, right?\").",
+   "text": "41 hand-checked questions, run 3 times with every guardrail enabled (LLM steps are not fully deterministic). Per-question results: eval/results.md. Answer accuracy (35 answerable questions); Mean: 98%; Range: 94–100%. Correct evidence retrieved; Mean: 100%; Range: 100%. Correct evidence cited; Mean: 99%; Range: 97–100%. Unanswerable, off-topic, prompt-injection, and false-premise questions handled correctly; Mean: 100%; Range: 100%. Median latency; Mean: 5.8 s. The set covers financial figures, leadership, workforce, and strategy for all four companies; cross-company and multi-metric comparisons; calculations (margins, growth rates, differences); a parent-company vs. group distinction; questions the reports can't answer; off-topic requests; a prompt-injection attempt; and a false premise (\"Michelin's sales were €99 billion, right?\").",
    "url": "https://github.com/livingdw67/michelin-rag#results"
   },
   {
@@ -613,7 +653,15 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "The 400-question test",
-   "text": "System; Held-out 300; Answerable; Should decline or block. gpt-5.4-mini; 82.3%; 77.2%; 98.6%. qwen3:8b, local, after tuning on the 100; 61.7%; 57.5%; 75.0%. qwen2.5:7b, local, untuned; 25.7%; 2.2%; nearly all refusals. The hosted model leads by 20.7 points (95% interval +15.0 to +26.7). Its weak spots are comparisons (41.7%) and false premises (66.7%). The score is well below the golden set's 98%, but the two aren't like for like: this set is harder by design, and a cheaper judge graded it. Tuning flipped the local model's failure mode. Untuned, it refused almost everything (gpt-5.4-mini won 171 of the 172 questions they split on, McNemar p < 0.0001). Tuned, it answers too readily: 20 of 36 unanswerable questions answered, 20 of 36 false premises accepted. Results and how to read the tests.",
+   "text": "gpt-5.4-mini; Held-out 300: 82.3%; Answerable: 77.2%; Should decline or block: 98.6%. qwen3:8b, local, after tuning on the 100; Held-out 300: 61.7%; Answerable: 57.5%; Should decline or block: 75.0%. qwen2.5:7b, local, untuned; Held-out 300: 25.7%; Answerable: 2.2%; Should decline or block: nearly all refusals. The hosted model leads by 20.7 points (95% interval +15.0 to +26.7). Its weak spots are comparisons (41.7%) and false premises (66.7%). The score is well below the golden set's 98%, but the two aren't like for like: this set is harder by design, and a cheaper judge graded it.",
+   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "The 400-question test",
+   "text": "Tuning flipped the local model's failure mode. Untuned, it refused almost everything (gpt-5.4-mini won 171 of the 172 questions they split on, McNemar p < 0.0001). Tuned, it answers too readily: 20 of 36 unanswerable questions answered, 20 of 36 false premises accepted. Results and how to read the tests.",
    "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
   },
   {
@@ -621,7 +669,7 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "Features",
-   "text": "Tab; What it does. Ask the reports; Chat with follow-up questions. Comparisons are split into verified sub-questions; math goes through a calculator tool.. Compare companies; Cross-company metrics table (sales, operating profit, net income, employees, capex, dividend, R&D, margins), each figure verified against a quoted page.. Competitive brief; One-page memo comparing two companies, with numbered citations, downloadable as Markdown.. News sentiment; Recent news coverage, with scraped text sanitized and treated as untrusted.. Compare companies; Competitive brief. .",
+   "text": "Ask the reports; What it does: Chat with follow-up questions. Comparisons are split into verified sub-questions; math goes through a calculator tool. Compare companies; What it does: Cross-company metrics table (sales, operating profit, net income, employees, capex, dividend, R&D, margins), each figure verified against a quoted page. Competitive brief; What it does: One-page memo comparing two companies, with numbered citations, downloadable as Markdown. News sentiment; What it does: Recent news coverage, with scraped text sanitized and treated as untrusted. .",
    "url": "https://github.com/livingdw67/michelin-rag#features"
   },
   {
@@ -637,7 +685,15 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "Guardrails",
-   "text": "Risk; Control. Hallucinated facts; Answers must cite retrieved text; the verifier rejects quotes not found in the source. Altered or invented figures; Quotes with changed numbers are rejected; synthesized answers are checked so every number traces to a source or the calculator. Bad arithmetic; All calculations run in a sandboxed calculator (arithmetic only, no code execution). Unanswerable or off-topic questions; not_found / out_of_scope responses; a classifier screens off-topic requests before retrieval. Prompt injection; Three layers: input patterns, an LLM classifier, and an output check for prompt leakage. Retrieved and web text are treated as data; web text is sanitized. Wrong entity or period; Deterministic company filtering, parent-company page scoping, prompt rules for year and entity. Abuse and cost; API key auth, per-client rate limiting, question length limits, per-request token logging.",
+   "text": "Hallucinated facts; Control: Answers must cite retrieved text; the verifier rejects quotes not found in the source. Altered or invented figures; Control: Quotes with changed numbers are rejected; synthesized answers are checked so every number traces to a source or the calculator. Bad arithmetic; Control: All calculations run in a sandboxed calculator (arithmetic only, no code execution). Unanswerable or off-topic questions; Control: not_found / out_of_scope responses; a classifier screens off-topic requests before retrieval. Prompt injection; Control: Three layers: input patterns, an LLM classifier, and an output check for prompt leakage. Retrieved and web text are treated as data; web text is sanitized. Wrong entity or period; Control: Deterministic company filtering, parent-company page scoping, prompt rules for year and entity.",
+   "url": "https://github.com/livingdw67/michelin-rag#guardrails"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Guardrails",
+   "text": "Abuse and cost; Control: API key auth, per-client rate limiting, question length limits, per-request token logging.",
    "url": "https://github.com/livingdw67/michelin-rag#guardrails"
   },
   {
@@ -685,7 +741,7 @@
    "kind": "project",
    "source": "Customer Segmentation",
    "section": "Results",
-   "text": "Most segmentation projects stop at clusters that look tidy. I wanted segments a business could act on, so every scheme is scored by what customers actually did over the next 91 days, on two out-of-time backtests: Option B, two-axis clustering: a value axis crossed with a buying-behavior axis. Option C, outcome-guided segments: gradient boosting turned into readable rules. A hybrid: C's value tiers crossed with B's behavior axis. Scheme; Segments; Top-20% revenue capture; Buying-style separation (η²); Buys again (AUC). Classic RFM scores (baseline); 7; 56%; 0.09; 0.754. B: value axis only; 3–4; 57%; 0.04; 0.745. B: value × behavior grid; 9–12; 66%; 0.34; 0.753. C: outcome tiers; 3–4; 71%; 0.06; 0.716. C: outcome tiers; 9–12; 73%; 0.11; 0.749. Hybrid: C tiers × B behavior; 9–12; 71%; 0.34; 0.734.",
+   "text": "Most segmentation projects stop at clusters that look tidy. I wanted segments a business could act on, so every scheme is scored by what customers actually did over the next 91 days, on two out-of-time backtests: Option B, two-axis clustering: a value axis crossed with a buying-behavior axis. Option C, outcome-guided segments: gradient boosting turned into readable rules. A hybrid: C's value tiers crossed with B's behavior axis. Classic RFM scores (baseline); Segments: 7; Top-20% revenue capture: 56%; Buying-style separation (η²): 0.09; Buys again (AUC): 0.754. B: value axis only; Segments: 3–4; Top-20% revenue capture: 57%; Buying-style separation (η²): 0.04; Buys again (AUC): 0.745. B: value × behavior grid; Segments: 9–12; Top-20% revenue capture: 66%; Buying-style separation (η²): 0.34; Buys again (AUC): 0.753.",
    "url": "https://github.com/livingdw67/snowpark-customer-segmentation#results"
   },
   {
@@ -693,7 +749,15 @@
    "kind": "project",
    "source": "Customer Segmentation",
    "section": "Results",
-   "text": "Unsegmented outcome model (ceiling); —; 73%; —; 0.783. Each number is the mean of two folds: fit in March and scored in June, and fit in June and scored in September 2011 (results/method_comparison.csv). Top-20% revenue capture ranks customers by their segment's historical value and measures the share of next-quarter revenue held by the top 20%. η² is the share of variance in the five buying-style features that segment membership explains. One clustering over all 11 features (option A) was dropped after a 109-configuration bake-off (exploration/): adding the buying-behavior features made segments worse at predicting next quarter, which is why B keeps value and behavior on separate axes.",
+   "text": "C: outcome tiers; Segments: 3–4; Top-20% revenue capture: 71%; Buying-style separation (η²): 0.06; Buys again (AUC): 0.716. C: outcome tiers; Segments: 9–12; Top-20% revenue capture: 73%; Buying-style separation (η²): 0.11; Buys again (AUC): 0.749. Hybrid: C tiers × B behavior; Segments: 9–12; Top-20% revenue capture: 71%; Buying-style separation (η²): 0.34; Buys again (AUC): 0.734. Unsegmented outcome model (ceiling); Segments: —; Top-20% revenue capture: 73%; Buying-style separation (η²): —; Buys again (AUC): 0.783.",
+   "url": "https://github.com/livingdw67/snowpark-customer-segmentation#results"
+  },
+  {
+   "key": "snowpark-customer-segmentation",
+   "kind": "project",
+   "source": "Customer Segmentation",
+   "section": "Results",
+   "text": "Each number is the mean of two folds: fit in March and scored in June, and fit in June and scored in September 2011 (results/method_comparison.csv). Top-20% revenue capture ranks customers by their segment's historical value and measures the share of next-quarter revenue held by the top 20%. η² is the share of variance in the five buying-style features that segment membership explains. One clustering over all 11 features (option A) was dropped after a 109-configuration bake-off (exploration/): adding the buying-behavior features made segments worse at predicting next quarter, which is why B keeps value and behavior on separate axes.",
    "url": "https://github.com/livingdw67/snowpark-customer-segmentation#results"
   },
   {
@@ -733,7 +797,7 @@
    "kind": "project",
    "source": "Customer Segmentation",
    "section": "Segment Assistant",
-   "text": "A chat app over the results. A LangGraph router sends each request to one of four agents: calculation (figures and tables), documentation (answers from this project's docs, with sources), writing (persona cards and campaigns from a segment's profile) and out of scope (a fixed, polite refusal). The first version let the model write SQL, and only 47% of 137 adversarial questions came back right, mostly real numbers attached to wrong conclusions. The rebuild moves every metric definition into tested code (assistant/semantics.py). The model only chooses a calculation and its inputs; code resolves segment names, corrects the sort direction, computes every figure and checks the answer against the rows. Every answer shows its route, plan, rows and figure check. Test; Questions; Result.",
+   "text": "A chat app over the results. A LangGraph router sends each request to one of four agents: calculation (figures and tables), documentation (answers from this project's docs, with sources), writing (persona cards and campaigns from a segment's profile) and out of scope (a fixed, polite refusal). The first version let the model write SQL, and only 47% of 137 adversarial questions came back right, mostly real numbers attached to wrong conclusions. The rebuild moves every metric definition into tested code (assistant/semantics.py). The model only chooses a calculation and its inputs; code resolves segment names, corrects the sort direction, computes every figure and checks the answer against the rows. Every answer shows its route, plan, rows and figure check.",
    "url": "https://github.com/livingdw67/snowpark-customer-segmentation#segment-assistant"
   },
   {
@@ -741,7 +805,7 @@
    "kind": "project",
    "source": "Customer Segmentation",
    "section": "Segment Assistant",
-   "text": "Adversarial rounds 1–5, fresh questions each round; 137 to 300 a round; 47% with model-written SQL; about 70% from round 3 on. Practice mix against Cortex Analyst; 250; Assistant 82.8%, Analyst 89.6%. Held-out retest of the fixes, graded blind; 250; 80.0% before, 87.2% after (18 to 0, p = 8e-6). Power run against Cortex Analyst; 1,400 paired; Analyst 93.8%, Assistant 87.9%: +5.9 points (95% CI 3.8–8.0, p = 4e-8). Genie (Databricks) on the 175 held-out data questions; 175; Genie 94.3%, Analyst 92.0%, Assistant 91.4%; no pair differs significantly (McNemar p = 0.42 to 1.0).",
+   "text": "Adversarial rounds 1–5, fresh questions each round; Questions: 137 to 300 a round; Result: 47% with model-written SQL; about 70% from round 3 on. Practice mix against Cortex Analyst; Questions: 250; Result: Assistant 82.8%, Analyst 89.6%. Held-out retest of the fixes, graded blind; Questions: 250; Result: 80.0% before, 87.2% after (18 to 0, p = 8e-6). Power run against Cortex Analyst; Questions: 1,400 paired; Result: Analyst 93.8%, Assistant 87.9%: +5.9 points (95% CI 3.8–8.0, p = 4e-8). Genie (Databricks) on the 175 held-out data questions; Questions: 175; Result: Genie 94.3%, Analyst 92.0%, Assistant 91.4%; no pair differs significantly (McNemar p = 0.42 to 1.0).",
    "url": "https://github.com/livingdw67/snowpark-customer-segmentation#segment-assistant"
   },
   {
@@ -877,7 +941,7 @@
    "kind": "project",
    "source": "Automated Root Cause Analysis",
    "section": "Results against a known answer",
-   "text": "The synthetic data covers 400 days, 3.4M sessions and 32 dimensions, with four incidents planted in the week of Oct 2-8 plus decoys (scripts/generate_data.py, data/ground_truth.json). Metric; Type; Anomaly vs forecast; Planted causes found; Also accepted; Statements; Time. conversion_rate; ratio; -14.0%; 4 of 4; none; 8; 17s. orders; additive; -21.9%; 4 of 4; none; 8; 19s. revenue; additive; -23.4%; 3 of 4; none; 9; 17s. revenue_per_session; ratio; -15.5%; 4 of 4; none; 10; 22s. buyer_rate; count-distinct ratio; -18.1%; 4 of 4; none; 9; 52s. active_customers; count-distinct; -5.2%; 1 of 1 (email); 5 other segments; 11; 82s. conversion_rate, quiet week; ratio; -0.2% (p=0.92); none, correctly; none; 3; 3s. Two results worth explaining: Revenue misses the offsetting iOS-US effect, and that's the statistics working. Revenue is",
+   "text": "The synthetic data covers 400 days, 3.4M sessions and 32 dimensions, with four incidents planted in the week of Oct 2-8 plus decoys (scripts/generate_data.py, data/ground_truth.json). conversion_rate; Type: ratio; Anomaly vs forecast: -14.0%; Planted causes found: 4 of 4; Also accepted: none; Statements: 8; Time: 17s. orders; Type: additive; Anomaly vs forecast: -21.9%; Planted causes found: 4 of 4; Also accepted: none; Statements: 8; Time: 19s. revenue; Type: additive; Anomaly vs forecast: -23.4%; Planted causes found: 3 of 4; Also accepted: none; Statements: 9; Time: 17s. revenue_per_session; Type: ratio; Anomaly vs forecast: -15.5%; Planted causes found: 4 of 4; Also accepted: none; Statements: 10; Time: 22s. buyer_rate; Type: count-distinct ratio; Anomaly vs forecast: -18.1%; Planted causes found: 4 of 4; Also accepted: none; Statements: 9; Time: 52s.",
    "url": "https://github.com/livingdw67/semantic-rca#results-against-a-known-answer"
   },
   {
@@ -885,7 +949,15 @@
    "kind": "project",
    "source": "Automated Root Cause Analysis",
    "section": "Results against a known answer",
-   "text": "heavy-tailed (a few big orders swing it), so that effect's interval, -33% to +8% of the anomaly, doesn't clear the multiple-testing bar. The report still lists it under \"considered and rejected\". In revenue per session, where dividing by sessions damps the noise, it's significant. active_customers finds email, then spreads the rest thinly over other channels. Its baseline is the previous four weeks rather than a holiday-aware forecast, and in this synthetic data customers aren't tied to one country or channel, so segments overlap heavily.",
+   "text": "active_customers; Type: count-distinct; Anomaly vs forecast: -5.2%; Planted causes found: 1 of 1 (email); Also accepted: 5 other segments; Statements: 11; Time: 82s. conversion_rate, quiet week; Type: ratio; Anomaly vs forecast: -0.2% (p=0.92); Planted causes found: none, correctly; Also accepted: none; Statements: 3; Time: 3s. Two results worth explaining: Revenue misses the offsetting iOS-US effect, and that's the statistics working. Revenue is heavy-tailed (a few big orders swing it), so that effect's interval, -33% to +8% of the anomaly, doesn't clear the multiple-testing bar. The report still lists it under \"considered and rejected\". In revenue per session, where dividing by sessions damps the noise, it's significant. active_customers finds email, then spreads the rest thinly over other channels. Its",
+   "url": "https://github.com/livingdw67/semantic-rca#results-against-a-known-answer"
+  },
+  {
+   "key": "semantic-rca",
+   "kind": "project",
+   "source": "Automated Root Cause Analysis",
+   "section": "Results against a known answer",
+   "text": "baseline is the previous four weeks rather than a holiday-aware forecast, and in this synthetic data customers aren't tied to one country or channel, so segments overlap heavily.",
    "url": "https://github.com/livingdw67/semantic-rca#results-against-a-known-answer"
   },
   {
@@ -941,7 +1013,7 @@
    "kind": "project",
    "source": "Loan Default Prediction",
    "section": "Choosing the cutoff",
-   "text": "A missed charge-off (false negative) costs more than a proactive account review (false positive), so the cutoff maximizes F2, which weighs recall four times as heavily as precision. The original analysis set the cutoff at 0.15 from a precision/recall curve computed on the training data. The challenge's test set has no labels, so that curve scored the rows the model was trained on, which overstates performance. validate_locally.py rebuilds the no-age features and a comparable soft-voting ensemble (LightGBM + XGBoost + logistic regression) and measures it on customers the model has not seen. Default rate: 10.2% of 20,839 customers. Evaluation; Cutoff; Defaults caught; Precision; AUC. Training data (original method); 0.15; 79.6%; 32.5%; 0.90. 10-fold cross-validation; 0.15; 56.4%; 23.3%; 0.76. Held-out 20%, original cutoff; 0.15; 57.7%; 22.9%; 0.76.",
+   "text": "A missed charge-off (false negative) costs more than a proactive account review (false positive), so the cutoff maximizes F2, which weighs recall four times as heavily as precision. The original analysis set the cutoff at 0.15 from a precision/recall curve computed on the training data. The challenge's test set has no labels, so that curve scored the rows the model was trained on, which overstates performance. validate_locally.py rebuilds the no-age features and a comparable soft-voting ensemble (LightGBM + XGBoost + logistic regression) and measures it on customers the model has not seen. Default rate: 10.2% of 20,839 customers. Training data (original method); Cutoff: 0.15; Defaults caught: 79.6%; Precision: 32.5%; AUC: 0.90. 10-fold cross-validation; Cutoff: 0.15; Defaults caught: 56.4%; Precision: 23.3%; AUC: 0.76.",
    "url": "https://github.com/livingdw67/loan-default-prediction#choosing-the-cutoff"
   },
   {
@@ -949,7 +1021,7 @@
    "kind": "project",
    "source": "Loan Default Prediction",
    "section": "Choosing the cutoff",
-   "text": "Held-out 20%, cutoff chosen on the other 80%; 0.09; 80.0%; 19.3%; 0.76. At the original 0.15 cutoff, the model catches about 57% of defaults on unseen customers, not the 80% the training data showed. Choosing the F2 cutoff properly, on separate data, lands at 0.09: about 80% of defaults caught on a true holdout, with roughly 42% of accounts flagged for review. Whether that review volume is acceptable is a business decision about the cost of a review against a charge-off. Out-of-sample AUC is about 0.76, solid and realistic for application-time credit data.",
+   "text": "Held-out 20%, original cutoff; Cutoff: 0.15; Defaults caught: 57.7%; Precision: 22.9%; AUC: 0.76. Held-out 20%, cutoff chosen on the other 80%; Cutoff: 0.09; Defaults caught: 80.0%; Precision: 19.3%; AUC: 0.76. At the original 0.15 cutoff, the model catches about 57% of defaults on unseen customers, not the 80% the training data showed. Choosing the F2 cutoff properly, on separate data, lands at 0.09: about 80% of defaults caught on a true holdout, with roughly 42% of accounts flagged for review. Whether that review volume is acceptable is a business decision about the cost of a review against a charge-off. Out-of-sample AUC is about 0.76, solid and realistic for application-time credit data.",
    "url": "https://github.com/livingdw67/loan-default-prediction#choosing-the-cutoff"
   },
   {
@@ -973,7 +1045,7 @@
    "kind": "project",
    "source": "Loan Default Prediction",
    "section": "Databricks version",
-   "text": "The same model, rebuilt on Databricks Free Edition (serverless) in databricks/ as an Asset Bundle with one job, loan-default-pipeline: Step; Notebook; What it does. Load; 01_load_data.py; Reads train.csv and test.csv from a Unity Catalog volume into the Delta tables workspace.loans.raw_train and raw_test. Tune and train; 02_tune_train.py; Optuna search, one look at the holdout, and the model registered in Unity Catalog. Score; 03_score.py; The champion model scores the 1,000 test customers into workspace.loans.predictions. What changed from the Azure version",
+   "text": "The same model, rebuilt on Databricks Free Edition (serverless) in databricks/ as an Asset Bundle with one job, loan-default-pipeline: Load; Notebook: 01_load_data.py; What it does: Reads train.csv and test.csv from a Unity Catalog volume into the Delta tables workspace.loans.raw_train and raw_test. Tune and train; Notebook: 02_tune_train.py; What it does: Optuna search, one look at the holdout, and the model registered in Unity Catalog. Score; Notebook: 03_score.py; What it does: The champion model scores the 1,000 test customers into workspace.loans.predictions. What changed from the Azure version",
    "url": "https://github.com/livingdw67/loan-default-prediction#databricks-version"
   },
   {
@@ -989,7 +1061,7 @@
    "kind": "project",
    "source": "Loan Default Prediction",
    "section": "Databricks version",
-   "text": "Champion and challenger: each run registers workspace.loans.loan_default as @challenger. It becomes @champion only if it beats the current champion's holdout AUC on the same customers, with a paired bootstrap interval above zero. Each run's holdout predictions are kept in workspace.loans.holdout_predictions for that comparison. One copy of the code: the features, the stand-in ensemble and the cutoff search live in databricks/src/loan_lib/, which validate_locally.py imports too. Holdout results (4,168 customers) Model; AUC; PR-AUC; Cutoff; Defaults caught; Precision; Accounts flagged. Stand-in for the AutoML ensemble (three models); 0.762; 0.252; 0.09; 80.0%; 19.3%; 42.4%. Optuna-tuned LightGBM (one model); 0.771; 0.251; 0.09; 79.3%; 19.3%; 41.9%. Tuned minus stand-in, paired bootstrap: AUC +0.010 (95% interval +0.003 to +0.016); PR-AUC −0.001 (−0.017 to +0.012).",
+   "text": "Champion and challenger: each run registers workspace.loans.loan_default as @challenger. It becomes @champion only if it beats the current champion's holdout AUC on the same customers, with a paired bootstrap interval above zero. Each run's holdout predictions are kept in workspace.loans.holdout_predictions for that comparison. One copy of the code: the features, the stand-in ensemble and the cutoff search live in databricks/src/loan_lib/, which validate_locally.py imports too. Holdout results (4,168 customers) Stand-in for the AutoML ensemble (three models); AUC: 0.762; PR-AUC: 0.252; Cutoff: 0.09; Defaults caught: 80.0%; Precision: 19.3%; Accounts flagged: 42.4%. Optuna-tuned LightGBM (one model); AUC: 0.771; PR-AUC: 0.251; Cutoff: 0.09; Defaults caught: 79.3%; Precision: 19.3%; Accounts flagged: 41.9%. Tuned minus stand-in, paired bootstrap: AUC +0.010 (95% interval +0.003 to +0.016); PR-AUC −0.001 (−0.017 to +0.012).",
    "url": "https://github.com/livingdw67/loan-default-prediction#databricks-version"
   },
   {
@@ -1069,7 +1141,7 @@
    "kind": "project",
    "source": "Grid Stress Simulator",
    "section": "Slider guide bands",
-   "text": "Two lines on each slider mark a reasonable range for about 2035, roughly the end of the IRA incentive window. They guide the user without limiting them: the full slider is still available for extreme scenarios. Each band comes from published figures plus simple stock-turnover arithmetic: Slider; Band; How it's calculated. Heat pump adoption; 5-25%; Furnaces last 15-20 years, so 50-67% are replaced by 2035. If 10-40% of those replacements switch to a heat pump (an assumption, since no survey tracks the switching rate), 5-27% of gas, propane, and oil-heated homes convert..",
+   "text": "Two lines on each slider mark a reasonable range for about 2035, roughly the end of the IRA incentive window. They guide the user without limiting them: the full slider is still available for extreme scenarios. Each band comes from published figures plus simple stock-turnover arithmetic: Heat pump adoption; Band: 5-25%; How it's calculated: Furnaces last 15-20 years, so 50-67% are replaced by 2035. If 10-40% of those replacements switch to a heat pump (an assumption, since no survey tracks the switching rate), 5-27% of gas, propane, and oil-heated homes convert.",
    "url": "https://github.com/livingdw67/grid-stress-simulator#slider-guide-bands"
   },
   {
@@ -1077,7 +1149,7 @@
    "kind": "project",
    "source": "Grid Stress Simulator",
    "section": "Slider guide bands",
-   "text": "Heat pump COP; 1.8-3.0; Low: ENERGY STAR cold-climate heat pumps must reach a COP of 1.75 at 5°F (spec v6.2). High: a high-efficiency unit's seasonal COP (HSPF2 10 ÷ 3.412 ≈ 2.9). Cold-snap mornings sit near the low end.. EV adoption; 5-20%; About 32,000 of South Carolina's 3.5 million registered vehicles are EVs (SC Daily Gazette, Sept 2025), about 1%. Roughly 55% of vehicles are replaced by 2035; if EVs take 4% (today's SC share) to 20% of those sales, EVs are 3-12% of vehicles, or 5-19% of households at 1.6 vehicles per household.. Daily miles per EV; 25-40; The average light-duty vehicle is driven 11,106 miles a year, about 30 a day (FHWA Highway Statistics 2023, VM-1). Second cars drive less; rural commutes drive more..",
+   "text": "Heat pump COP; Band: 1.8-3.0; How it's calculated: Low: ENERGY STAR cold-climate heat pumps must reach a COP of 1.75 at 5°F (spec v6.2). High: a high-efficiency unit's seasonal COP (HSPF2 10 ÷ 3.412 ≈ 2.9). Cold-snap mornings sit near the low end. EV adoption; Band: 5-20%; How it's calculated: About 32,000 of South Carolina's 3.5 million registered vehicles are EVs (SC Daily Gazette, Sept 2025), about 1%. Roughly 55% of vehicles are replaced by 2035; if EVs take 4% (today's SC share) to 20% of those sales, EVs are 3-12% of vehicles, or 5-19% of households at 1.6 vehicles per household.",
    "url": "https://github.com/livingdw67/grid-stress-simulator#slider-guide-bands"
   },
   {
@@ -1085,7 +1157,7 @@
    "kind": "project",
    "source": "Grid Stress Simulator",
    "section": "Slider guide bands",
-   "text": "EV energy use; 0.32-0.47 kWh/mile; Popular EVs are rated about 0.28-0.33 kWh/mile (fueleconomy.gov). Between 32°F and 20°F they keep 70-88% of their range (Recurrent, Nov 2025), so they need 14-43% more energy per mile: 0.28 ÷ 0.88 to 0.33 ÷ 0.70.. Charger power has no band because its four settings are all common home chargers. The bands live in GUIDE_BANDS in grid_model.py.",
+   "text": "Daily miles per EV; Band: 25-40; How it's calculated: The average light-duty vehicle is driven 11,106 miles a year, about 30 a day (FHWA Highway Statistics 2023, VM-1). Second cars drive less; rural commutes drive more. EV energy use; Band: 0.32-0.47 kWh/mile; How it's calculated: Popular EVs are rated about 0.28-0.33 kWh/mile (fueleconomy.gov). Between 32°F and 20°F they keep 70-88% of their range (Recurrent, Nov 2025), so they need 14-43% more energy per mile: 0.28 ÷ 0.88 to 0.33 ÷ 0.70. Charger power has no band because its four settings are all common home chargers. The bands live in GUIDE_BANDS in grid_model.py.",
    "url": "https://github.com/livingdw67/grid-stress-simulator#slider-guide-bands"
   },
   {
@@ -1133,7 +1205,7 @@
    "kind": "project",
    "source": "Theme Park Event Extraction",
    "section": "Results",
-   "text": "Exact-match scores on 150 sentences (131 entities: 44 attractions, 26 parks, 10 events, 51 dates). \"Unlisted\" are the 45 hand-labeled parks, attractions and events the rules can't find because the name isn't on their lists. Each DistilBERT variant was trained with three seeds (42, 7, 13) on the same GPU setup; its row shows the mean over seeds (± standard deviation for F1). The intervals are 95% bootstrap intervals over sentences; for DistilBERT they are the per-seed ranges. Tagger; Precision; Recall; F1 (95% CI); Recall on unlisted names. Rules; 0.90; 0.65; 0.76 (0.67–0.84); 0. Zero-shot GLiNER; 0.48; 0.73; 0.58 (0.50–0.66); 0.40. DistilBERT, plain (3 seeds); 0.90; 0.66; 0.76 ± 0.01 (0.66–0.84); 0.04. DistilBERT, ignore_caps (3 seeds); 0.35; 0.75; 0.48 ± 0.02 (0.38–0.58); 0.32 (0.24–0.38).",
+   "text": "Exact-match scores on 150 sentences (131 entities: 44 attractions, 26 parks, 10 events, 51 dates). \"Unlisted\" are the 45 hand-labeled parks, attractions and events the rules can't find because the name isn't on their lists. Each DistilBERT variant was trained with three seeds (42, 7, 13) on the same GPU setup; its row shows the mean over seeds (± standard deviation for F1). The intervals are 95% bootstrap intervals over sentences; for DistilBERT they are the per-seed ranges. Rules; Precision: 0.90; Recall: 0.65; F1 (95% CI): 0.76 (0.67–0.84); Recall on unlisted names: 0. Zero-shot GLiNER; Precision: 0.48; Recall: 0.73; F1 (95% CI): 0.58 (0.50–0.66); Recall on unlisted names: 0.40. DistilBERT, plain (3 seeds); Precision: 0.90; Recall: 0.66; F1 (95% CI): 0.76 ± 0.01 (0.66–0.84); Recall on unlisted names: 0.04.",
    "url": "https://github.com/livingdw67/theme-park-event-extraction#results"
   },
   {
@@ -1141,7 +1213,15 @@
    "kind": "project",
    "source": "Theme Park Event Extraction",
    "section": "Results",
-   "text": "Seed-to-seed variation (sd 0.01–0.02) is small next to the width of the intervals, so the size of the test set, not training randomness, limits how precisely these scores are known. For every plain seed, the paired F1 difference from the rules has an interval that includes zero (−0.04 to +0.04): no detectable difference. Every ignore_caps seed is worse than the rules (−0.37 to −0.18). Trained on the rules' labels alone, DistilBERT learns to copy the rules. Taking unlisted capitalized words out of the loss lets it find a third of the unlisted names, but it then tags characters and titles as well, and precision collapses. GLiNER finds the most unlisted names, also at low precision.",
+   "text": "DistilBERT, ignore_caps (3 seeds); Precision: 0.35; Recall: 0.75; F1 (95% CI): 0.48 ± 0.02 (0.38–0.58); Recall on unlisted names: 0.32 (0.24–0.38). Seed-to-seed variation (sd 0.01–0.02) is small next to the width of the intervals, so the size of the test set, not training randomness, limits how precisely these scores are known. For every plain seed, the paired F1 difference from the rules has an interval that includes zero (−0.04 to +0.04): no detectable difference. Every ignore_caps seed is worse than the rules (−0.37 to −0.18). Trained on the rules' labels alone, DistilBERT learns to copy the rules. Taking unlisted capitalized words out of the loss lets it find a third of the unlisted names, but it then tags characters and",
+   "url": "https://github.com/livingdw67/theme-park-event-extraction#results"
+  },
+  {
+   "key": "theme-park-event-extraction",
+   "kind": "project",
+   "source": "Theme Park Event Extraction",
+   "section": "Results",
+   "text": "titles as well, and precision collapses. GLiNER finds the most unlisted names, also at low precision.",
    "url": "https://github.com/livingdw67/theme-park-event-extraction#results"
   },
   {

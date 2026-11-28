@@ -67,9 +67,22 @@ def clean_markdown(text: str) -> str:
     return text.replace("**", "").replace("`", "").replace("&nbsp;", " ")
 
 
-def table_row(line: str) -> str:
-    cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-    return "; ".join(cell for cell in cells if cell) + "."
+def table_cells(line: str) -> list[str]:
+    return [cell.strip() for cell in line.strip().strip("|").split("|")]
+
+
+def table_row(line: str, header: list[str] | None = None) -> str:
+    """A table row as one sentence, so the Ask page quotes a row whole. With the table's header, each cell
+    after the first is named by its column ("Questions: 250"), so a quote never shows a bare number whose
+    meaning was in the header."""
+    cells = table_cells(line)
+    if header and len(header) == len(cells) and cells[0]:
+        cells = [cells[0]] + [f"{h}: {c}" if h and c else c for h, c in zip(header[1:], cells[1:])]
+    return "; ".join(cell.rstrip(".") for cell in cells if cell) + "."
+
+
+def is_divider(line: str) -> bool:
+    return bool(re.fullmatch(r"\s*\|?[\s:|-]+\|?\s*", line)) and "-" in line
 
 
 def heading_anchor(heading: str, seen: dict[str, int]) -> str:
@@ -87,17 +100,24 @@ def sections_of(markdown: str) -> list[tuple[str, str, list[str]]]:
     """
     sections, heading, anchor, lines = [], "Overview", "", []
     seen: dict[str, int] = {}
-    for line in clean_markdown(markdown).splitlines():
+    header: list[str] | None = None  # column names of the table being read
+    all_lines = clean_markdown(markdown).splitlines()
+    for n, line in enumerate(all_lines):
         match = re.match(r"^#{1,6}\s+(.*)", line)
+        if not line.strip().startswith("|"):
+            header = None
         if match:
             if lines:
                 sections.append((heading, anchor, lines))
             heading, lines = match.group(1).strip(), []
             anchor = heading_anchor(heading, seen)
-        elif re.fullmatch(r"\s*\|?[\s:|-]+\|?\s*", line) and "-" in line:
+        elif is_divider(line):
             continue  # the divider under a table header
         elif line.strip().startswith("|"):
-            lines.append(table_row(line))
+            if n + 1 < len(all_lines) and is_divider(all_lines[n + 1]):
+                header = table_cells(line)  # names the columns of the rows below; not a passage itself
+            else:
+                lines.append(table_row(line, header))
         elif line.strip():
             lines.append(re.sub(r"^\s*(?:[-*+]|\d+\.)\s+", "", line).strip())
     if lines:

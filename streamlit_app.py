@@ -561,7 +561,7 @@ def open_writeup(p: dict) -> None:
     def body() -> None:
         meta = [x for x in (p["language"], ago(p["updated"])) if x]
         if meta:
-            st.caption("   ".join(meta))
+            st.caption(" · ".join(meta))  # Markdown collapses plain spaces, which ran the two together
         try:
             readme = fetch_readme(p["name"], p["branch"])
         except Exception:

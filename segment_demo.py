@@ -158,9 +158,9 @@ def _conversation(rec: dict) -> None:
         asked = st.session_state.setdefault("sa-follow", set())
         if rec["id"] in asked:
             _turn(follow)
-        elif st.button(f"Follow up: “{follow['question']}”", key=f"sa-ask-{rec['id']}", icon=":material/reply:"):
-            asked.add(rec["id"])
-            st.rerun(scope="fragment")
+        else:  # the callback runs before the rerun the click starts, so that rerun already shows the follow-up
+            st.button(f"Follow up: “{follow['question']}”", key=f"sa-ask-{rec['id']}", icon=":material/reply:",
+                      on_click=asked.add, args=(rec["id"],))
     shown = follow if follow and rec["id"] in st.session_state.get("sa-follow", set()) else rec
     with st.expander("How it got there", icon=":material/account_tree:"):
         _how(shown)
