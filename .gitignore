@@ -1,3 +1,6 @@
 __pycache__/
 .venv/
 .streamlit/secrets.toml
+# site doctor: its report, and the repos it checks out next to this one
+doctor/
+_sources/
