@@ -60,6 +60,25 @@ Domains with their own colour: `Applied AI`, `Energy & industry`, `Finance`, `Cu
 
 Free apps go to sleep after about 12 hours without a visitor, and the next visitor gets a wake-up page instead of the app. The **Keep the apps awake** workflow (`.github/workflows/keep-awake.yml`) runs `scripts/wake_apps.py` every 6 hours. It opens the portfolio, the container planner (so its default plan is already solved for the next visitor) and every `streamlit.app` homepage in `projects.json` in a headless browser, wakes any that are asleep, and fails if one doesn't load or shows an exception, so a failed-run email from GitHub means a demo is broken. Run it by hand from the Actions tab. GitHub pauses scheduled workflows in a repo with no commits for 60 days; turn it back on there if that happens.
 
+### Site doctor
+
+Keep-awake only proves each app loads. The **Site doctor** workflow (`.github/workflows/site-doctor.yml`) runs daily and checks what a visitor and a reviewer would notice:
+
+- **Tests:** every page, button, pill and select in AppTest, plus the Ask page's quotes and sources.
+- **Drift:** the data copied from other repos (`ask_corpus.json`, `app_pages/agent_runs.json`, `segment_demo.json`) still matches a fresh export.
+- **Live site** (`scripts/site_check.py`, headless Chromium): every page at desktop and phone width, every home-page button and write-up, every link, page load times, and one Ask the Fleet question. That question uses 1 of the app's 50 free questions a day and is the only check that reaches Databricks, since page loads don't.
+
+Any failure turns the run red, so GitHub emails about it. Then Claude Code reads the report. It either commits a fix on a `site-doctor/<run id>` branch or writes up a cause that lives outside this repo (an expired Databricks token, the daily limit, Streamlit Cloud). The workflow, not Claude, then reruns the tests and opens the pull request or issue, labelled `site-doctor`.
+
+Claude never gets a GitHub credential and can't push. A commit that touches `.github/` is refused, and copied data is fixed only by rerunning its export script. Nothing merges by itself. Only one site-doctor PR or issue is open at a time.
+
+Setup (once):
+
+1. Add a Claude credential as a repository secret: either `CLAUDE_CODE_OAUTH_TOKEN` (run `claude setup-token`; it counts against the Claude subscription) or `ANTHROPIC_API_KEY` (billed per token, roughly $1 to $3 a fix run on Claude Opus 5.5). Without one, the checks still run and the fix job skips itself.
+2. Settings → Actions → General → turn on **Allow GitHub Actions to create and approve pull requests**.
+
+Run it by hand from the Actions tab (**Site doctor** → Run workflow), with or without the fix step and the Ask the Fleet question.
+
 ## Run locally
 
 ```bash
