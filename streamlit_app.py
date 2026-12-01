@@ -46,8 +46,9 @@ INTRO = (
 )
 
 PRINCIPLES = [
-    ("Governance enforced by code", "One definition of each metric, shared by a report, an AI assistant and an MCP "
-                                    "server under a read-only role, with all 80 metrics reconciled against hand-written SQL."),
+    ("Physics first, learning second", "On a 118-bus power grid, a graph neural network learns only what the "
+                                       "operators' DC power-flow estimate misses, cutting XGBoost's error 41% on double "
+                                       "line outages it never trained on."),
     ("The model chooses, code computes", "LLMs pick which calculation to run; tested code computes the figures, and "
                                          "every number in an answer is checked against its source."),
     ("Tested like an experiment", "Held-out questions, blind grading and tests sized for power against a vendor "
@@ -177,8 +178,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .cta a:hover { border-color: var(--teal); color: var(--ink); }
 .cta a.primary:hover { background: var(--teal-hover); color: var(--on-teal); }
 
-/* ---------- Ask the Fleet, beside the headline ---------- */
-.st-key-hero-fleet { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--teal);
+/* ---------- The featured demo, beside the headline ---------- */
+.st-key-hero-feature { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--teal);
   border-radius: 10px; padding: 1.2rem 1.25rem 1.1rem 1.25rem; gap: .6rem; margin-top: 5.2rem; }
 .fl-where { display: flex; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); font-weight: 500; margin: 0; }
 .fl-where i { width: 8px; height: 8px; border-radius: 50%; background: var(--teal); flex: none;
@@ -192,7 +193,7 @@ a:focus-visible, button:focus-visible, input:focus-visible {
   padding: .4rem .8rem; font-size: .9rem; max-width: 88%; }
 .fl-for { color: var(--muted); font-size: .84rem; margin: .7rem 0 0 0; }
 .fl { padding-bottom: 1rem; }  /* room for the buttons Streamlit pulls up under markdown */
-.st-key-hero-fleet [data-testid="stCaptionContainer"] p { color: var(--muted); font-size: .82rem; }
+.st-key-hero-feature [data-testid="stCaptionContainer"] p { color: var(--muted); font-size: .82rem; }
 
 /* ---------- How I build: the principles, in a strip under the top ---------- */
 .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; margin: 3.25rem 0 0 0;
@@ -302,7 +303,7 @@ div[role="dialog"] h1, div[role="dialog"] h2, div[role="dialog"] h3 { font-famil
 
 @media (max-width: 640px) {
   [data-testid="stMainBlockContainer"], .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 1.75rem; }
-  .st-key-hero-fleet { margin-top: .25rem; }
+  .st-key-hero-feature { margin-top: .25rem; }
   .how { grid-template-columns: 1fr; margin-top: 2.5rem; }
   .toolkit { grid-template-columns: 1fr; }
   .toolkit dt { padding-bottom: .1rem; }
@@ -581,20 +582,24 @@ def open_writeup(p: dict) -> None:
 # ---------------------------------------------------------------------------
 # Sections
 # ---------------------------------------------------------------------------
-# The live demo featured beside the headline
-FLEET = {
-    "where": "Live on Databricks · up to 50 questions a day",
-    "title": "Ask the Fleet",
-    "what": "Ask 709 NASA turbofan engines that were run until they failed a question in plain English. A Databricks "
-            "Genie space writes SQL against governed Unity Catalog metric views, and the answer comes straight from "
-            "Databricks.",
-    "examples": [  # from the app's own suggested questions
-        "Which engine lasted the longest, and for how many cycles?",
-        "What is the mean time to failure for each fault mode?",
-        "How many engines failed before 150 cycles?",
+# The live demo featured beside the headline (Ask the Fleet stays in the architecture section below)
+FEATURED = {
+    "where": "Live demo · PyTorch Geometric on the IEEE 118-bus grid",
+    "title": "GNN Lab",
+    "what": "When a power line trips, which other lines overload? Change how a graph neural network sees the grid "
+            "(graph approach, layer type, physics input) and see how it does on outages it never trained on, against "
+            "XGBoost and the operators' DC power-flow estimate.",
+    "try": "TRY THIS",
+    "examples": [
+        "Turn off the physics input and watch the error jump.",
+        "Swap GCN for a Graph Transformer: does the layer type matter?",
+        "Pick an outage and see which lines overload.",
     ],
-    "shows": "Semantic layers, text-to-SQL with guardrails, a public app on a budget.",
-    "app": "https://ask-the-fleet.streamlit.app",
+    "shows": "Heterogeneous GNNs, physics-informed learning, grouped cross-validation, Optuna.",
+    "app": "https://grid-gnn.streamlit.app",
+    "app_label": "Open the GNN Lab",
+    "code": "https://github.com/livingdw67/grid-contingency-gnn",
+    "caption": "Results are precomputed, so every click is instant once the app is awake.",
 }
 
 
@@ -628,24 +633,24 @@ def hero() -> None:
             unsafe_allow_html=True,
         )
     with right:
-        fleet_card()
+        featured_card()
 
 
-def fleet_card() -> None:
-    examples = "".join(f'<div class="fl-q"><span>{html.escape(q)}</span></div>' for q in FLEET["examples"])
-    with st.container(key="hero-fleet"):
+def featured_card() -> None:
+    f = FEATURED
+    examples = "".join(f'<div class="fl-q"><span>{html.escape(q)}</span></div>' for q in f["examples"])
+    with st.container(key="hero-feature"):
         st.markdown(
-            f"""<div class="fl"><p class="fl-where"><i></i>{html.escape(FLEET["where"])}</p>
-<h2 class="fl-title">{html.escape(FLEET["title"])}</h2>
-<p class="fl-what">{html.escape(FLEET["what"])}</p>
-<p class="fl-try">TRY ASKING</p>{examples}
-<p class="fl-for">Shows: {html.escape(FLEET["shows"])}</p></div>""",
+            f"""<div class="fl"><p class="fl-where"><i></i>{html.escape(f["where"])}</p>
+<h2 class="fl-title">{html.escape(f["title"])}</h2>
+<p class="fl-what">{html.escape(f["what"])}</p>
+<p class="fl-try">{html.escape(f["try"])}</p>{examples}
+<p class="fl-for">Shows: {html.escape(f["shows"])}</p></div>""",
             unsafe_allow_html=True,
         )
-        st.link_button("Ask it live", FLEET["app"], type="primary", icon=":material/open_in_new:", width="stretch")
-        if st.button("See how it's built", key="hero-fleet-review", icon=":material/account_tree:", width="stretch"):
-            st.switch_page(PAGES["fleet-architecture"])
-        st.caption("Allow a minute on the first question while the warehouse starts.")
+        st.link_button(f["app_label"], f["app"], type="primary", icon=":material/open_in_new:", width="stretch")
+        st.link_button("Read the write-up", f["code"], icon=":material/description:", width="stretch")
+        st.caption(f["caption"])
 
 
 def principles_strip() -> None:

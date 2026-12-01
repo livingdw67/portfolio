@@ -1,6 +1,7 @@
 {
   "_how_to_use": "Every repo you own and have starred on GitHub shows up in the app automatically. Add an entry here (keyed by repo name) to give it a nicer title, a domain, optional extra domains ('also', used by the domain filter), a headline result and a stack. 'featured_order' sets the order in the default view; the first 'lead_count' of them get large lead cards. Optional 'page' (an in-app page key, e.g. 'power-test' or 'agent-runs') and 'page_label' add a button that opens that page.",
   "featured_order": [
+    "grid-contingency-gnn",
     "park-crowd-forecast",
     "cmapss-predictive-maintenance",
     "michelin-rag",
@@ -12,6 +13,24 @@
   ],
   "lead_count": 2,
   "projects": {
+    "grid-contingency-gnn": {
+      "title": "Graph Neural Networks for Power-Grid Outages",
+      "domain": "Energy & industry",
+      "also": [
+        "Applied AI"
+      ],
+      "result": "When a line or transformer trips, which other lines overload? A heterogeneous graph neural network in PyTorch Geometric screens outages on the IEEE 118-bus grid, starting from the DC power-flow estimate operators already use and learning the AC correction. On double outages it never trained on, it cut XGBoost's loading error by 41% and caught more overloads, on every seed; on outages XGBoost had seen in training, XGBoost stayed slightly ahead. Test sets were scored once, with a bootstrap that resamples whole outages, and the GNN Lab shows what each design choice does.",
+      "stack": [
+        "PyTorch Geometric",
+        "Heterogeneous GNN",
+        "pandapower",
+        "XGBoost",
+        "NetworkX",
+        "Optuna",
+        "Streamlit"
+      ],
+      "homepage": "https://grid-gnn.streamlit.app"
+    },
     "park-crowd-forecast": {
       "title": "Crowd Forecast and Staffing Optimizer",
       "domain": "Customer analytics",
