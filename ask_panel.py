@@ -32,9 +32,12 @@ CSS = """
 <style>
 .st-key-hero-ask { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--teal);
   border-radius: 10px; padding: 1rem 1.15rem .6rem 1.15rem; gap: .6rem; margin: 0 0 1.5rem 0; }
-.ha-where { font-size: .8rem; color: var(--muted); font-weight: 500; margin: 0; }
-.ha-title { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.2; color: var(--ink);
-  margin: .1rem 0 0 0; }
+.ha-where { font-size: .8rem; color: var(--muted); font-weight: 500; line-height: 1.45; }
+.ha-title { font-family: var(--display); font-weight: 600; font-size: 1.3rem; line-height: 1.2; color: var(--ink); }
+/* Streamlit's own paragraph margins outrank a bare class, and its markdown block ends with margin-bottom: -1rem,
+   which pulled the heading into the chips. The 1.4rem cancels that and leaves about 1rem above the chips. */
+.st-key-hero-ask p.ha-where { margin: 0 0 .4rem 0; }
+.st-key-hero-ask p.ha-title { margin: 0 0 1.4rem 0; }
 .st-key-hero-ask [data-testid="stButtonGroup"] button p { font-size: .84rem; }
 .ha-q { display: flex; justify-content: flex-end; margin: 0 0 .55rem 0; }
 .ha-q span { background: #1d3a4a; border: 1px solid #2f5a66; color: var(--ink); border-radius: 12px 12px 3px 12px;
