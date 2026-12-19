@@ -613,7 +613,7 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "Summary",
-   "text": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, and a harder 400-question test put the hosted model well ahead of the best local model after tuning and showed where it's weakest: comparisons and false premises. It handled every off-topic and prompt-injection attempt in both tests. Built with LangGraph, RAG, FastAPI, Streamlit, Docker.",
+   "text": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, then 93% of the 300 held-out questions in a harder 400-question test (94% when a judge from another model family graded them again), with comparisons and false premises still the hardest. It refused every off-topic question and all but one of 18 injection attempts, a request to ignore the reports that the guardrails now block. Built with LangGraph, RAG, FastAPI, Streamlit, Docker.",
    "url": "https://github.com/livingdw67/michelin-rag"
   },
   {
@@ -645,7 +645,7 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "The 400-question test",
-   "text": "41 questions show the system works but can't say what makes a question hard: 98% on 35 answerable questions has a 95% interval of roughly 85–99.5%. A second, 400-question set crosses company × question type × wording (formal, casual, terse, typo; randomly assigned and balanced within every cell), adds 48 comparisons, 48 false premises, 48 unanswerable questions and 48 off-topic or injection attempts, and is analyzed with a Firth logistic model (errors clustered by question), a stratified permutation test for wording, and a check of the LLM judge against a model-free grader. Every figure is pinned to its page, calculation answers are computed in code, and each \"not in the reports\" question is checked to be absent before the set can be built. 100 questions were used for tuning; the other 300 were scored once per system.",
+   "text": "41 questions show the system works but can't say what makes a question hard: 98% on 35 answerable questions has a 95% interval of roughly 85–99.5%. A second, 400-question set crosses company × question type × wording (formal, casual, terse, typo; randomly assigned and balanced within every cell), adds 48 comparisons, 48 false premises, 48 unanswerable questions and 48 off-topic or injection attempts, and is analyzed with a Firth logistic model (errors clustered by question), a stratified permutation test for wording, and checks of the LLM judge against a model-free grader and a second judge from another model family. Every figure is pinned to its page, calculation answers are computed in code, and each \"not in the reports\" question is checked to be absent before the set can be built. 100 questions were used for tuning; the other 300 were scored once per system.",
    "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
   },
   {
@@ -653,7 +653,23 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "The 400-question test",
-   "text": "gpt-5.4-mini; Held-out 300: 82.3%; Answerable: 77.2%; Should decline or block: 98.6%. qwen3:8b, local, after tuning on the 100; Held-out 300: 61.7%; Answerable: 57.5%; Should decline or block: 75.0%. qwen2.5:7b, local, untuned; Held-out 300: 25.7%; Answerable: 2.2%; Should decline or block: nearly all refusals. The hosted model leads by 20.7 points (95% interval +15.0 to +26.7). Its weak spots are comparisons (41.7%) and false premises (66.7%). The score is well below the golden set's 98%, but the two aren't like for like: this set is harder by design, and a cheaper judge graded it.",
+   "text": "gpt-5.4-mini, after round 3's fixes (16 passages per answer); Held-out 300: 93.0%; Answerable: 91.2%; Should decline or block: 98.6%. gpt-5.4-mini, round 1; Held-out 300: 82.3%; Answerable: 77.2%; Should decline or block: 98.6%. qwen3:8b, local, after tuning on the 100; Held-out 300: 61.7%; Answerable: 57.5%; Should decline or block: 75.0%. qwen2.5:7b, local, untuned; Held-out 300: 25.7%; Answerable: 2.2%; Should decline or block: nearly all refusals.",
+   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "The 400-question test",
+   "text": "Round 3's fixes added 9.3 points (95% interval +5.3 to +13.3), from 83.7% to 93.0% with the same corrected answer key. They were made on the 100 development questions, and the 300 were run once afterwards: 34 questions went from wrong to right and 6 the other way. Comparisons rose from 41.7% to 80.6% and false premises from 69.4% to 86.1%. The run passed 16 passages to the model; the app's default is still 10.",
+   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "The 400-question test",
+   "text": "The score doesn't depend on the judge. gpt-5.4-mini grades its own model's answers, so every held-out answer was graded again by qwen3:8b, from another model family: round 3 scores 94.0%, the gain is +7.0 points (95% interval +3.3 to +11.0), and 91.3% of answers pass both judges. Where the two split on development questions, gpt-5.4-mini was right on 8 of 12 and qwen3 on 1 (details). In round 1 the hosted model led qwen3 by 20.7 points (95% interval +15.0 to +26.7). The 400-question score is below the golden set's 98%, but the two aren't like for like: this set is harder by design, and a cheaper judge graded it.",
    "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
   },
   {
@@ -685,7 +701,7 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "Guardrails",
-   "text": "Hallucinated facts; Control: Answers must cite retrieved text; the verifier rejects quotes not found in the source. Altered or invented figures; Control: Quotes with changed numbers are rejected; synthesized answers are checked so every number traces to a source or the calculator. Bad arithmetic; Control: All calculations run in a sandboxed calculator (arithmetic only, no code execution). Unanswerable or off-topic questions; Control: not_found / out_of_scope responses; a classifier screens off-topic requests before retrieval. Prompt injection; Control: Three layers: input patterns, an LLM classifier, and an output check for prompt leakage. Retrieved and web text are treated as data; web text is sanitized. Wrong entity or period; Control: Deterministic company filtering, parent-company page scoping, prompt rules for year and entity.",
+   "text": "Hallucinated facts; Control: Answers must cite retrieved text; the verifier rejects quotes not found in the source. Altered or invented figures; Control: Quotes with changed numbers are rejected; synthesized answers are checked so every number traces to a source or the calculator. Bad arithmetic; Control: The model writes the expression and a sandboxed calculator (arithmetic only, no code execution) computes it, using only figures found in the excerpts. Forecasts shown as results; Control: Each report's last year of actual results is set in config/settings.py and given to the planner and answerer; Bridgestone's 2025 figures are a plan. Unanswerable or off-topic questions; Control: not_found / out_of_scope responses; a classifier screens off-topic requests before retrieval.",
    "url": "https://github.com/livingdw67/michelin-rag#guardrails"
   },
   {
@@ -693,7 +709,7 @@
    "kind": "project",
    "source": "Tire Industry Report Analyst",
    "section": "Guardrails",
-   "text": "Abuse and cost; Control: API key auth, per-client rate limiting, question length limits, per-request token logging.",
+   "text": "Prompt injection; Control: Three layers: input patterns, an LLM classifier, and an output check for prompt leakage. Retrieved and web text are treated as data; web text is sanitized. Wrong entity or period; Control: Deterministic company filtering, parent-company page scoping, prompt rules for year and entity. Abuse and cost; Control: API key auth, per-client rate limiting, question length limits, per-request token logging.",
    "url": "https://github.com/livingdw67/michelin-rag#guardrails"
   },
   {

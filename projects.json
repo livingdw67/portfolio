@@ -59,7 +59,7 @@
       "also": [
         "Energy & industry"
       ],
-      "result": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, and a harder 400-question test put the hosted model well ahead of the best local model after tuning and showed where it's weakest: comparisons and false premises. It handled every off-topic and prompt-injection attempt in both tests.",
+      "result": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, then 93% of the 300 held-out questions in a harder 400-question test (94% when a judge from another model family graded them again), with comparisons and false premises still the hardest. It refused every off-topic question and all but one of 18 injection attempts, a request to ignore the reports that the guardrails now block.",
       "stack": [
         "LangGraph",
         "RAG",
