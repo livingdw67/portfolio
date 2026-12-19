@@ -59,7 +59,7 @@
       "also": [
         "Energy & industry"
       ],
-      "result": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, then 82% of the 300 held-out questions in a harder 400-question test, which showed where it's weakest: comparisons (42%) and false premises (67%). It handled every off-topic and prompt-injection attempt in both tests.",
+      "result": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, then 93% of the 300 held-out questions in a harder 400-question test (94% when a judge from another model family graded them again), with comparisons and false premises still the hardest. It refused every off-topic question and all but one of 18 injection attempts, a request to ignore the reports that the guardrails now block.",
       "stack": [
         "LangGraph",
         "RAG",
@@ -103,7 +103,7 @@
     "loan-default-prediction": {
       "title": "Loan Default Prediction",
       "domain": "Finance",
-      "result": "An ECOA-compliant model with an F2-tuned threshold that catches about 80% of defaults on a true holdout (AUC 0.76) while flagging 42% of accounts for review. Along the way it caught training-data leakage that had inflated the first estimate. It was rebuilt on Databricks, where one Optuna-tuned LightGBM matches the three-model ensemble (AUC 0.771 vs 0.762).",
+      "result": "An ECOA-compliant model with an F2-tuned threshold, chosen on training data and checked on a true holdout. Along the way it caught training-data leakage that had inflated the first estimate. It was rebuilt on Databricks, where one Optuna-tuned LightGBM matches the three-model ensemble and a paired bootstrap gates champion changes.",
       "stack": [
         "Azure ML AutoML",
         "Databricks",
@@ -126,7 +126,7 @@
     "theme-park-event-extraction": {
       "title": "Theme Park Event Extraction",
       "domain": "Applied AI",
-      "result": "Finds parks, attractions, events and dates in text and turns them into proposed rows for a park events calendar, keeping the sentence as evidence. On 150 hand-labeled Wikipedia sentences, list-based rules score F1 0.76. DistilBERT fine-tuned on the rules' labels ties them (0.76 over three seeds) because it learns to copy them, and zero-shot GLiNER finds the most names missing from the rules' lists (40%), at about half their precision.",
+      "result": "Finds parks, attractions, events and dates in text and turns them into proposed rows for a park events calendar, keeping the sentence as evidence. On 150 hand-labeled Wikipedia sentences, DistilBERT fine-tuned on the list-based rules' labels ties the rules on every seed because it learns to copy them, and zero-shot GLiNER finds the most names missing from the rules' lists, but with many false positives.",
       "stack": [
         "Hugging Face Transformers",
         "DistilBERT fine-tuning",
