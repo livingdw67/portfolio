@@ -57,3 +57,9 @@ Each round used new questions, and once a round's misses had been read, its ques
 One Experience entry was removed from the site, so its passage left `ask_corpus.json`. In `ask_questions.jsonl` its
 key was taken out of the accepted sources for `D18`, `W07` and `W11`, and `D17` and `T09`, which only that passage
 answered, were deleted. Every result above was scored before this change, on the questions as they were then.
+
+## Change to the question file (2026-12-20)
+
+The Attain entry now uses the company's name, Attain Finance, so its passage's key changed from
+`exp-attain-financial` to `exp-attain-finance`. The key is renamed in `ask_questions.jsonl`; no question or accepted
+source changed otherwise. A Handshake AI entry was added to the site; no question in the file lists it.

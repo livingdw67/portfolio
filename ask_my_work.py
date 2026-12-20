@@ -38,36 +38,62 @@ CANONICAL = {
 class Topic:
     question: str
     search: str = ""                # the words to look for
-    sources: tuple[str, ...] = ()   # the sources read and approved for this question
+    sources: tuple[str, ...] = ()   # the sources read and approved for this question, in the order shown
     listing: str = ""               # or show every passage of this kind instead
 
 
 TOPICS = [
+    # Applied AI
+    Topic("How does he test AI systems?",
+          "held-out questions blind grading tests power vendor baseline 30-question eval suite",
+          ("site-principles", "michelin-rag", "park-crowd-forecast")),
     Topic("Has he built a RAG system?", "RAG retrieval citations verified grounded page",
           ("michelin-rag", "site-toolkit")),
-    Topic("How does he test AI systems?", "held-out questions blind grading tests power vendor baseline",
-          ("site-principles", "snowpark-customer-segmentation", "michelin-rag")),
+    Topic("Has he built LLM agents?",
+          "agent explains forecasts re-plans staffing gateway streaming eval LangGraph tool-calling orchestration",
+          ("park-crowd-forecast", "michelin-rag", "site-toolkit")),
+    Topic("What guardrails does he put on AI?",
+          "guardrails prompt injection three layers classifier off-topic refused read-only role write refused",
+          ("michelin-rag", "cmapss-predictive-maintenance")),
     Topic("How does he keep an AI from making up numbers?",
           "model chooses calculation code computes every number checked source",
           ("site-principles", "snowpark-customer-segmentation", "michelin-rag")),
-    Topic("Has he built LLM agents?", "LLM agent tools guardrails orchestration specialists",
-          ("park-crowd-forecast", "site-toolkit")),
-    Topic("What has he done with semantic layers?", "semantic layer metrics Cortex Analyst MCP governed",
-          ("cmapss-predictive-maintenance", "exp-attain-financial")),
-    Topic("What has he done with Snowflake?", "Snowflake Snowpark Model Registry feature store",
-          ("site-toolkit", "cmapss-predictive-maintenance", "exp-attain-financial")),
-    Topic("What has he done with Databricks?", "Databricks Unity Catalog MLflow Delta",
-          ("cmapss-predictive-maintenance", "site-toolkit", "loan-default-prediction")),
-    Topic("What forecasting has he built?", "forecasts daily crowds Universal Orlando parks 90 days out Databricks errors simple baseline",
-          ("park-crowd-forecast",)),
+    Topic("Has he worked on LLM evaluation?",
+          "evaluate LLM performance prompts statistics model outputs accuracy judge graded",
+          ("exp-handshake-ai-fellowship", "michelin-rag")),
+    # Data science
+    Topic("What business impact has he had?", "incremental revenue uncovering uncaptured funds cutting time churn",
+          ("exp-tiaa", "exp-attain-finance", "exp-duke-energy")),
+    Topic("Does he run experiments and causal studies?",
+          "A/B tests control group randomized matched-pairs experiment synthetic control causal lift",
+          ("exp-tiaa", "exp-duke-energy", "park-crowd-forecast", "site-toolkit")),
+    Topic("Has he built churn and customer-value models?",
+          "churn advisors SHAP flagged top spenders next quarter predicted value",
+          ("exp-tiaa", "snowpark-customer-segmentation")),
+    Topic("What forecasting has he built?",
+          "forecasts daily crowds Universal Orlando parks 90 days out Databricks errors simple baseline collections",
+          ("park-crowd-forecast", "exp-attain-finance")),
+    Topic("How does he run models in production?",
+          "daily monitor scores drift retune watchdog failure emails champion registered MLflow degrading",
+          ("park-crowd-forecast", "exp-tiaa", "cmapss-predictive-maintenance")),
     Topic("Has he used optimization?", "mixed-integer program optimizer staffing shifts",
           ("park-crowd-forecast", "site-toolkit")),
-    Topic("Does he run experiments and causal studies?", "A/B tests control groups synthetic control causal",
-          ("site-toolkit", "park-crowd-forecast")),
+    # Data platforms
+    Topic("What has he done with Snowflake?", "Snowflake Snowpark Model Registry feature store",
+          ("exp-attain-finance", "cmapss-predictive-maintenance", "site-toolkit")),
+    Topic("What has he done with Databricks?", "Databricks Unity Catalog MLflow Delta Jobs Asset Bundles",
+          ("park-crowd-forecast", "cmapss-predictive-maintenance", "loan-default-prediction", "site-toolkit")),
+    Topic("What has he done with semantic layers?", "semantic layer metrics Cortex Analyst MCP governed",
+          ("cmapss-predictive-maintenance", "exp-attain-finance", "semantic-rca")),
+    # Energy and industry
+    Topic("What energy and utility work has he done?",
+          "smart meter line trips overload heat pump EV adoption winter peak load counties midnight",
+          ("exp-duke-energy", "grid-contingency-gnn", "grid-stress-simulator")),
+    Topic("Has he built graph neural networks?", "graph neural network GNN PyTorch Geometric outages XGBoost",
+          ("grid-contingency-gnn", "cmapss-predictive-maintenance")),
     Topic("What's his predictive maintenance work?", "predictive maintenance turbofan engines failure",
           ("cmapss-predictive-maintenance",)),
-    Topic("What business impact has he had?", "incremental revenue cutting time",
-          ("exp-tiaa", "exp-duke-energy")),
+    # About him
     Topic("Where has he worked?", listing="experience"),
     Topic("What are his credentials?", listing="credentials"),
 ]
@@ -150,5 +176,6 @@ def answer(topic: Topic, index: Index) -> list[Quote]:
             used.add(passage["key"])
             quotes.append(Quote(best_sentences(index, passage, terms), passage["source"], passage["section"],
                                 passage["url"], passage["key"]))
-    # The Toolkit line is a list of names, so the write-ups that show the work come first.
-    return sorted(quotes, key=lambda quote: quote.key == "site-toolkit")
+    # Shown in the order the sources are listed, so the strongest evidence leads; the search only picks which
+    # passage of each source to quote. The Toolkit line, a list of names, is listed last wherever it appears.
+    return sorted(quotes, key=lambda quote: topic.sources.index(quote.key))

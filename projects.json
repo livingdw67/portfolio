@@ -2,8 +2,9 @@
   "_how_to_use": "Every repo you own and have starred on GitHub shows up in the app automatically. Add an entry here (keyed by repo name) to give it a nicer title, a domain, optional extra domains ('also', used by the domain filter), a headline result and a stack. 'featured_order' sets the order in the default view; the first 'lead_count' of them get large lead cards. Optional 'page' (an in-app page key, e.g. 'power-test' or 'agent-runs') and 'page_label' add a button that opens that page.",
   "featured_order": [
     "park-crowd-forecast",
-    "cmapss-predictive-maintenance",
     "michelin-rag",
+    "cmapss-predictive-maintenance",
+    "grid-contingency-gnn",
     "snowpark-customer-segmentation",
     "semantic-rca",
     "loan-default-prediction",
@@ -18,12 +19,13 @@
       "also": [
         "Applied AI"
       ],
-      "result": "Forecasts daily crowds at Universal Orlando's parks 90 days out on Databricks and feeds them to a mixed-integer program (OR-Tools) that plans 14 days of shifts, trading wages against guest wait time. Forecast errors run 12 to 19 points against 17 to 22 for the best simple baseline, and a challenger replaces the champion only if a bootstrap test says it's better. A synthetic-control study suggests Epic Universe cut Universal Studios' crowds by 20% to 30%, and an LLM agent answers questions from the forecast and optimizer, with every number checked against tool output.",
+      "result": "Forecasts daily crowds at Universal Orlando's parks 90 days out on Databricks and feeds them to a mixed-integer program (OR-Tools) that plans 14 days of shifts, trading wages against guest wait time. Forecast errors run 12 to 19 points against 17 to 22 for the best simple baseline. A daily monitor scores past forecasts, measures drift and starts a retune when the model slips, and a challenger replaces the champion only if a bootstrap test says it's better. A synthetic-control study suggests Epic Universe cut Universal Studios' crowds by 20% to 30%, and an LLM agent answers questions from the forecast and optimizer, with every number checked against tool output.",
       "stack": [
         "Databricks",
         "Unity Catalog",
         "MLflow",
         "LightGBM",
+        "Drift monitoring",
         "OR-Tools MILP",
         "Synthetic control",
         "LLM agent"
@@ -52,6 +54,24 @@
         "Applied AI",
         "Analytics engineering"
       ]
+    },
+    "grid-contingency-gnn": {
+      "title": "Graph Neural Networks for Power-Grid Outages",
+      "domain": "Energy & industry",
+      "also": [
+        "Applied AI"
+      ],
+      "result": "When a line or transformer trips, which other lines overload? A heterogeneous graph neural network in PyTorch Geometric screens outages on the IEEE 118-bus grid, starting from the DC power-flow estimate operators already use and learning the AC correction. On double outages it never trained on, it cut XGBoost's loading error by 41% on every seed; on outages XGBoost had seen in training, XGBoost stayed slightly ahead. Test sets were scored once, with a bootstrap that resamples whole outages, and the GNN Lab shows what each design choice does.",
+      "stack": [
+        "PyTorch Geometric",
+        "Heterogeneous GNN",
+        "pandapower",
+        "XGBoost",
+        "NetworkX",
+        "Optuna",
+        "Streamlit"
+      ],
+      "homepage": "https://grid-gnn.streamlit.app"
     },
     "michelin-rag": {
       "title": "Tire Industry Report Analyst",

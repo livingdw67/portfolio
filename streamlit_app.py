@@ -39,11 +39,23 @@ RETRY_AFTER_FAILURE = dt.timedelta(minutes=15)  # pause before asking GitHub aga
 HEADLINE = "AI that shows its work."
 
 INTRO = (
-    "Twelve years building, deploying and monitoring production models in finance and energy. "
-    "I design AI architecture and build it hands-on: semantic layers that reports, agents and MCP "
-    "servers all consume, retrieval grounded in governed data, and agent orchestration with tools, state, failure "
-    "handling and guardrails, tested the way you'd test any other claim."
+    "Twelve years building, deploying and monitoring production models in finance and energy: propensity and churn "
+    "models, forecasts, and the experiments that prove what they're worth. Now I build AI on governed data: semantic "
+    "layers that reports, agents and MCP servers all consume, retrieval with verified citations, and agents with "
+    "guardrails, each tested the way you'd test any other claim."
 )
+
+# (figure, where, what it measures) from the resume's confirmed results; shown in a row under the top
+IMPACT = [
+    ("$36M", "TIAA", "Incremental revenue in six months from my propensity models, measured with a randomized "
+                     "matched-pairs experiment I designed."),
+    ("$40M", "Attain Finance", "Previously uncaptured funds, uncovered by replacing a 300-line SQL query with "
+                               "optimized Snowflake views."),
+    ("50%", "Duke Energy", "Less data-preparation and model-building time, from one SAS feature store in place of "
+                           "fragmented programs."),
+    (">10%", "TIAA", "Less churn in target segments, with SHAP explanations telling advisors why each client "
+                     "was flagged."),
+]
 
 PRINCIPLES = [
     ("Governance enforced by code", "One definition of each metric, shared by a report, an AI assistant and an MCP "
@@ -54,29 +66,46 @@ PRINCIPLES = [
                                   "baseline, and control groups for models in production."),
 ]
 
-# (when, organisation, role, what) from the current resume
+# (when, organisation, role, what) from the current resume; titles and dates match LinkedIn
 EXPERIENCE = [
-    ("2026", "Attain Financial", "Contract data scientist",
-     "Designed a five-schema Snowflake architecture with isolated environments and audit logging, served a collections "
-     "forecast from the Model Registry, and built a Cortex Analyst semantic layer for finance users."),
-    ("2024 to 2025", "Duke Energy", "Contract data scientist",
-     "Built a centralized feature store across smart meter, program and demographic data, cutting data preparation "
-     "and model building time by 50%, and introduced control groups for enterprise models."),
-    ("2014 to 2023", "TIAA", "Senior Data Scientist, Enterprise Analytics, 2016 to 2023 · Contractor, 2014 to 2016",
+    ("2026 to now", "Handshake AI Fellowship", "Senior Data Scientist",
+     "Develop and evaluate domain-specific prompts that test LLM performance on statistics and data science problems, "
+     "and analyze model outputs for accuracy, clarity and depth. On Project Mark, design real-world data-analysis tasks "
+     "to stump frontier AI models, pairing an ambiguous business question with messy multi-file data."),
+    ("2026", "Attain Finance", "Data Analyst (contract)",
+     "Replaced a 300-line SQL query with optimized Snowflake views, uncovering $40M in previously uncaptured funds. "
+     "Deployed a daily collections forecast served from the Snowflake Model Registry, designed a five-schema Snowflake "
+     "architecture with isolated environments and audit logging, and built a Cortex Analyst semantic layer for "
+     "finance users."),
+    ("2024 to 2025", "Duke Energy", "Data Scientist (contract)",
+     "Consolidated fragmented SAS programs into a centralized feature store across smart meter, program and "
+     "demographic data, cutting data preparation and model building time by 50%. Built the marketing models for a "
+     "200,000-piece direct-mail campaign, with a randomized control group to measure their lift over random targeting."),
+    ("2014 to 2023", "TIAA", "Senior Data Scientist, Enterprise Analytics, 2016 to 2023 · "
+                             "Senior Analyst (contract), 2014 to 2016",
      "Built the propensity models behind a recommendation system that drove $36M in incremental revenue in six months, "
-     "an XGBoost churn model with SHAP explanations, and the model monitoring process that became the firm's standard."),
+     "measured with a randomized matched-pairs experiment I designed. Built an XGBoost churn model with SHAP "
+     "explanations that helped wealth advisors cut churn by more than 10% in target segments, and owned the model "
+     "performance monitoring system that flagged degrading models for retraining."),
 ]
 
 TOOLKIT = [
-    ("Snowflake", "Snowpark, stored procedures, Model Registry, feature stores, Cortex Analyst semantic views, MCP server"),
-    ("Databricks", "PySpark, Delta Lake, Unity Catalog, MLflow, Jobs, Asset Bundles, Apps, Genie"),
-    ("Modeling", "LightGBM, XGBoost, scikit-learn, PyTorch, Optuna, time-series backtests, survival analysis, SHAP"),
-    ("Optimization and causal inference", "Mixed-integer programming (OR-Tools, HiGHS), A/B tests, difference-in-differences, "
-                                          "synthetic control, power analysis"),
-    ("Applied AI", "LLM agents and tool orchestration, RAG with citations, MCP, text-to-SQL over semantic layers, "
-                   "guardrails, LLM evaluation"),
-    ("Engineering", "Python, SQL, Git, pytest, GitHub Actions, Docker, FastAPI, Kedro, Azure ML, AWS, SAS, R"),
-    ("Credentials", "M.S. Applied Statistics. AWS Certified Machine Learning, Associate (2024)"),
+    ("Applied AI", "LLM agents and tool orchestration, RAG with verified citations, MCP, text-to-SQL over semantic "
+                   "layers, guardrails, LLM evaluation with LLM judges checked against a second rater; LangGraph, "
+                   "LangChain, ChromaDB, Claude and OpenAI APIs, Ollama"),
+    ("Snowflake", "Snowpark, stored procedures, Model Registry, Cortex forecasting, feature stores, Cortex Analyst "
+                  "semantic views and YAML semantic models, MCP server"),
+    ("Databricks", "PySpark, Delta Lake, Unity Catalog, metric views, MLflow, Jobs, Asset Bundles, Apps, Genie"),
+    ("Modeling", "LightGBM, XGBoost, logistic regression, scikit-learn, PyTorch, PyTorch Geometric, Hugging Face "
+                 "Transformers, Optuna, time-series backtests, survival analysis, SHAP"),
+    ("Statistics and causal inference", "Power analysis, A/B tests and control groups, matched-pairs experiments, "
+                                        "McNemar's test, block and cluster bootstrap, difference-in-differences, "
+                                        "synthetic control with placebo tests"),
+    ("MLOps", "Champion/challenger promotion in MLflow, drift monitoring that starts retunes, scheduled jobs with "
+              "failure alerts, CI with GitHub Actions, FastAPI services in Docker"),
+    ("Optimization", "Mixed-integer programming (OR-Tools, HiGHS), threshold optimization"),
+    ("Engineering", "Python, SQL, Git, pytest, Kedro, Azure ML, AWS, SAS (Enterprise Guide), R, Power BI, PowerShell"),
+    ("Credentials", "M.S. Applied Statistics. AWS Certified Machine Learning Engineer, Associate (2024)"),
 ]
 
 # Domain -> (css slug, colour). The colour runs down the left edge of each card.
@@ -94,11 +123,12 @@ DOMAIN_KEYWORDS = [
     ("Energy & industry", {"grid", "energy", "load", "solar", "ev", "maintenance", "turbofan", "cmapss", "power", "utility", "rul"}),
     ("Finance", {"loan", "credit", "default", "fraud", "bank", "finance", "financial", "risk", "churn", "lending"}),
     ("Customer analytics", {"segment", "segmentation", "customer", "customers", "uplift", "marketing", "criteo", "recommendation", "rfm"}),
-    ("Analytics engineering", {"dbt", "metricflow", "dagster", "warehouse", "elt"}),
+    ("Analytics engineering", {"dbt", "metricflow", "warehouse", "elt"}),
 ]
 
 ACRONYMS = {"rag": "RAG", "llm": "LLM", "ml": "ML", "ai": "AI", "ev": "EV", "api": "API", "sql": "SQL",
-            "nlp": "NLP", "aws": "AWS", "rfm": "RFM", "cmapss": "C-MAPSS", "automl": "AutoML", "shap": "SHAP"}
+            "nlp": "NLP", "aws": "AWS", "rfm": "RFM", "cmapss": "C-MAPSS", "automl": "AutoML", "shap": "SHAP",
+            "gnn": "GNN"}
 
 HERE = Path(__file__).parent
 
@@ -193,6 +223,16 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 .fl-for { color: var(--muted); font-size: .84rem; margin: .7rem 0 0 0; }
 .fl { padding-bottom: 1rem; }  /* room for the buttons Streamlit pulls up under markdown */
 .st-key-hero-fleet [data-testid="stCaptionContainer"] p { color: var(--muted); font-size: .82rem; }
+
+/* ---------- Results at employers, in a row under the top ---------- */
+.impact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem 2rem; margin: 3.25rem 0 0 0;
+  padding: 1.6rem 0 0 0; border-top: 1px solid var(--line); }
+.impact div { margin: 0; }
+.impact .num { display: block; font-family: var(--display); font-weight: 600; color: var(--ink);
+  font-size: clamp(2rem, 3.4vw, 2.5rem); line-height: 1.05; letter-spacing: -0.02em; }
+.impact .org { display: block; font-size: .78rem; color: var(--teal); font-weight: 600; letter-spacing: .06em;
+  text-transform: uppercase; margin: .5rem 0 .3rem 0; }
+.impact p { margin: 0; color: var(--muted); font-size: .93rem; line-height: 1.5; }
 
 /* ---------- How I build: the principles, in a strip under the top ---------- */
 .how { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 2rem; margin: 3.25rem 0 0 0;
@@ -303,6 +343,7 @@ div[role="dialog"] h1, div[role="dialog"] h2, div[role="dialog"] h3 { font-famil
 @media (max-width: 640px) {
   [data-testid="stMainBlockContainer"], .block-container { padding-left: 1rem; padding-right: 1rem; padding-top: 1.75rem; }
   .st-key-hero-fleet { margin-top: .25rem; }
+  .impact { grid-template-columns: 1fr 1fr; margin-top: 2.5rem; }
   .how { grid-template-columns: 1fr; margin-top: 2.5rem; }
   .toolkit { grid-template-columns: 1fr; }
   .toolkit dt { padding-bottom: .1rem; }
@@ -648,6 +689,17 @@ def fleet_card() -> None:
         st.caption("Allow a minute on the first question while the warehouse starts.")
 
 
+def money(s: str) -> str:
+    """Escaped for HTML, "$" too: two dollar figures in one markdown block would otherwise render as maths."""
+    return html.escape(s).replace("$", "&#36;")
+
+
+def impact_strip() -> None:
+    items = "".join(f'<div><span class="num">{money(n)}</span><span class="org">{html.escape(o)}</span>'
+                    f"<p>{money(d)}</p></div>" for n, o, d in IMPACT)
+    st.markdown(f'<div class="impact">{items}</div>', unsafe_allow_html=True)
+
+
 def principles_strip() -> None:
     items = "".join(f"<div><b>{i:02d}</b><dt>{html.escape(t)}</dt><dd>{html.escape(d)}</dd></div>"
                     for i, (t, d) in enumerate(PRINCIPLES, start=1))
@@ -805,12 +857,13 @@ def experience_section() -> None:
     items = "".join(
         f"""<div class="tl-item"><div class="tl-when">{html.escape(w)}</div>
 <div class="tl-org">{html.escape(o)}</div><div class="tl-role">{html.escape(r)}</div>
-<p>{html.escape(d)}</p></div>"""
+<p>{money(d)}</p></div>"""
         for w, o, r, d in EXPERIENCE
     )
     st.markdown(
         f"""<div class="section-head"><h2>Experience</h2>
-<p>Production models in finance and a utility, measured in revenue and hours saved.</p></div>
+<p>Production models in finance and a utility, measured in revenue, recovered funds and hours saved. Now I evaluate
+how frontier AI models handle statistics and data science.</p></div>
 <div class="timeline">{items}</div>""",
         unsafe_allow_html=True,
     )
@@ -830,7 +883,7 @@ def footer() -> None:
         contact += f' or email <a href="mailto:{EMAIL}">{html.escape(EMAIL)}</a>'
     st.markdown(
         f"""<div class="foot">
-<div><h2>Hiring for data science?</h2><p>The fastest way to reach me is to {contact}.</p></div>
+<div><h2>Hiring for data science or applied AI?</h2><p>The fastest way to reach me is to {contact}.</p></div>
 <p class="small">Projects come straight from <a href="https://github.com/{GITHUB_USER}" target="_blank" rel="noopener">GitHub</a>.</p>
 </div>""",
         unsafe_allow_html=True,
@@ -839,6 +892,7 @@ def footer() -> None:
 
 def home_page() -> None:
     hero()
+    impact_strip()
     principles_strip()
     architecture_section()
     demos_section()
