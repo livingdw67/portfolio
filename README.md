@@ -20,7 +20,7 @@ A free, self-updating portfolio site built with Streamlit. Every repository I ow
 A project can also have its own page inside the app, opened by a button on its card. The pages are in `app_pages/` and are registered in `PAGES` at the bottom of `streamlit_app.py`. Navigation is hidden, so the home page looks the same, and each page gets a "Back to projects" link. To link a page from a card, set `page` (the key in `PAGES`) and `page_label` (the button text) in the project's `projects.json` entry.
 
 - `power-test` (`app_pages/power_test.py`): how many questions a fair Segment Assistant vs Cortex Analyst test needs, and what each round found. Its data, `power_test_rounds.json`, is a copy of `practice_eval/power_app/rounds.json` in the snowpark-customer-segmentation repo.
-- `agent-runs` (`app_pages/agent_runs.py`): the park agent's 30 graded test runs, replayed from saved results, plus its input screen and number check to try. Its data, `agent_runs.json`, is written by `python scripts/export_agent_runs.py <path to park-crowd-forecast>`; rerun it after a new eval run.
+- `agent-runs` (`app_pages/agent_runs.py`): the park agent's 30 graded test runs, replayed from saved results on the agent diagram (`agent_flow.py`), plus its input screen and number check to try. Its data, `agent_runs.json`, is written by `python scripts/export_agent_runs.py <path to park-crowd-forecast>`; rerun it after a new eval run.
 - `container-planner` (`app_pages/container_planner.py`): an illustrative empty-container repositioning plan. A demand forecast for 15 depots feeds a mixed-integer program (HiGHS through SciPy) that is solved in the app on every click.
 - `fleet-architecture` (`app_pages/fleet_architecture.py`): an architecture review of the C-MAPSS project: the whole system, the live demo's request path, the three builds (Snowflake, Databricks, Kedro), the design choices, and eight changes I'd make next. Code links are pinned to commit `b2bc04c`; update them and the text when the project changes. Opened from the architecture section and the Predictive Maintenance card.
 - `ask` (`app_pages/ask.py`): "Ask about my work". A visitor picks one of the questions in `TOPICS` (`ask_my_work.py`) and reads verbatim quotes from the featured READMEs and this site's own text, each pinned to its source. No model is called. Its data, `ask_corpus.json`, is written by `python scripts/export_ask_corpus.py`; rerun it after a featured README changes. Opened from the Ask panel at the top of the home page.
@@ -33,9 +33,11 @@ Beside the headline:
 
 Under them, `IMPACT` shows four results from past jobs (confirmed resume figures only), then `PRINCIPLES` as a numbered strip.
 
-### Architecture section
+### Agent section ("Watch an AI agent work")
 
-After the principles, the C-MAPSS system diagram, with buttons to the `fleet-architecture` page and the live Ask the Fleet app. The diagrams are SVG files in `assets/` (`fleet_system.svg`, `fleet_demo_path.svg`) with their own colours and fonts, drawn as images by `diagrams.py` so Streamlit's styles don't touch them. On narrow screens they scroll sideways rather than shrink.
+After the principles, a diagram of the park agent (`agent_flow.py`): input screen, supervisor, forecast analyst and staffing planner with their tools, writer, number check and checkpoint, with every model call going through one gateway. The visitor picks one of six recorded test runs (`SHOWCASE`, one per path: forecast, staffing what-if, both specialists, a date past the forecast, another park, an injection attempt), and each box lights up as the run reaches it, its tool calls light (red for an error), the answer appears word by word in the writer's window and its numbers are marked at the number check. The recorded time and cost show at the end. It is CSS animation from one render, so nothing calls a model and nothing waits on the server; the replay keeps a fixed pace. Under it, buttons to the `agent-runs` page and the agent's code. The same diagram replaces the step strip on the `agent-runs` page, where it shows how the picked test ended and plays on request.
+
+The jet-engine system diagrams are on the `fleet-architecture` page: SVG files in `assets/` (`fleet_system.svg`, `fleet_demo_path.svg`) with their own colours and fonts, drawn as images by `diagrams.py` so Streamlit's styles don't touch them. On narrow screens the diagrams scroll sideways rather than shrink.
 
 ### Demos strip ("Try it")
 

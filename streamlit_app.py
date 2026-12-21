@@ -20,7 +20,8 @@ import requests
 import streamlit as st
 
 from ask_panel import ask_panel
-from diagrams import FLEET_SYSTEM, diagram
+from agent_flow import CODE as AGENT_CODE, SHOWCASE
+from agent_flow import answer as agent_answer, diagram as agent_diagram, page_css as agent_css, runs as agent_runs
 from segment_demo import segment_demo
 
 # ---------------------------------------------------------------------------
@@ -742,19 +743,43 @@ def project_card(p: dict, lead: bool = False) -> None:
         next(cols).link_button("View code", p["url"], width="stretch")
 
 
-def architecture_section() -> None:
-    """Under the principles: one system end to end, with a button to its full review."""
+def agent_section() -> None:
+    """Under the principles: the park agent as a diagram that lights up step by step as a recorded run goes through it
+    (agent_flow.py). The jet-engine system diagram is on the fleet-architecture page, opened from the hero card."""
     st.markdown(
-        '<div id="architecture"></div><div class="section-head"><h2>How one of these systems fits together</h2>'
-        "<p>The jet-engine project end to end. One set of metric definitions serves a report, a plain-English question "
-        "box and AI agents, while two models decide which engine to pull. Amber boxes are the checks that run today; "
-        "the numbers mark eight changes I'd make next.</p></div>" + diagram(FLEET_SYSTEM),
+        agent_css() + '<div id="architecture"></div><div class="section-head"><h2>Watch an AI agent work</h2>'
+        "<p>The park agent from the crowd forecast project. A supervisor routes each question to a forecast analyst, a "
+        "staffing planner or both. Their tools read the production forecast and run an OR-Tools optimizer, a writer "
+        "streams the answer, and a check traces every number back to a tool. Pick a question to run it: each step lights "
+        "up as the recorded run reaches it. Nothing here calls a model, so a click costs nothing.</p></div>",
         unsafe_allow_html=True,
     )
-    read, ask, _ = st.columns([1, 1, 2], gap="small")
-    if read.button("Read the architecture review", key="open-architecture", type="primary", width="stretch"):
-        st.switch_page(PAGES["fleet-architecture"])
-    ask.link_button("Ask the fleet a question", "https://ask-the-fleet.streamlit.app", width="stretch")
+    agent_demo()
+    tests, code, _ = st.columns([1, 1, 2], gap="small")
+    if tests.button("See all 30 test runs", key="open-agent-runs", type="primary", width="stretch"):
+        st.switch_page(PAGES["agent-runs"])
+    code.link_button("View the agent's code", AGENT_CODE, width="stretch")
+
+
+@st.fragment
+def agent_demo() -> None:
+    """Picking a question, or replaying it, plays the run once; any other rerun shows how it ended."""
+    ss = st.session_state
+    ss.setdefault("agent-nonce", 0)
+
+    def kick() -> None:
+        ss["agent-nonce"] += 1
+
+    labels = dict(SHOWCASE)
+    pick = st.pills("Pick a question to run", list(labels), format_func=labels.get, key="agent-pick", on_change=kick)
+    run = agent_runs().get(pick) if pick else None
+    nonce = ss["agent-nonce"]
+    play = run is not None and ss.get("agent-played") != nonce
+    ss["agent-played"] = nonce
+    st.markdown(agent_diagram(run, nonce, animate=play), unsafe_allow_html=True)
+    if run:
+        st.markdown(agent_answer(run, nonce, animate=play), unsafe_allow_html=True)
+        st.button("Run it again", key="agent-replay", icon=":material/replay:", on_click=kick)
 
 
 # (key, where it runs, title, what you can do, what it shows, button label, in-app page key or URL)
@@ -894,7 +919,7 @@ def home_page() -> None:
     hero()
     impact_strip()
     principles_strip()
-    architecture_section()
+    agent_section()
     demos_section()
     projects_section()
     experience_section()
