@@ -1,6 +1,6 @@
 """SVG diagrams from assets/, shown as images so they keep their own styles inside Streamlit.
 
-Used by the architecture section at the top of the home page and by app_pages/fleet_architecture.py.
+Used by app_pages/fleet_architecture.py. (The home page's diagram is the park agent's, in agent_flow.py.)
 Each SVG carries its colours and fonts in its own <style> block. On narrow screens the figure scrolls
 sideways instead of shrinking its labels past reading size.
 """

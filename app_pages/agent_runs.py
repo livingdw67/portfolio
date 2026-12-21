@@ -16,6 +16,8 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
+import agent_flow
+
 DATA = json.loads((Path(__file__).parent / "agent_runs.json").read_text(encoding="utf-8"))
 RUNS = pd.DataFrame(DATA["results"])
 CODE = "https://github.com/livingdw67/park-crowd-forecast/blob/main/agent"
@@ -136,20 +138,13 @@ def number_spans(answer, outputs):
 # ----------------------------------------------------------------------------- page
 st.markdown("""<style>
 [data-testid='stMainBlockContainer'], .block-container { max-width: 980px; }
-.flow { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; margin: .4rem 0 1.2rem 0; }
-.flow .step { flex: 1 1 120px; background: #16283f; border: 1px solid #3a5373; border-radius: 8px; padding: .55rem .7rem; }
-.flow .step.off { opacity: .45; border-style: dashed; }
-.flow .step.bad { border-color: #e5736b; }
-.flow .step b { display: block; font-size: .8rem; color: #9fb1c7; font-weight: 600; margin-bottom: .15rem; }
-.flow .step span { font-size: .92rem; color: #f2f5f9; }
-.flow .arrow { align-self: center; color: #6f86a3; }
 .tools { display: flex; flex-wrap: wrap; gap: 6px; margin: .2rem 0 .8rem 0; }
 .tools span { font-size: .82rem; padding: .16rem .6rem; border-radius: 999px; border: 1px solid #2b3f58; background: #0e1a2b; }
 .tools span.err { border-color: #e5736b; color: #e5736b; }
 .num-ok { background: rgba(95,196,192,.18); border-bottom: 2px solid #5fc4c0; padding: 0 2px; }
 .num-bad { background: rgba(229,115,107,.22); border-bottom: 2px solid #e5736b; padding: 0 2px; }
 .marked { line-height: 1.9; font-size: 1rem; }
-</style>""", unsafe_allow_html=True)
+</style>""" + agent_flow.page_css(), unsafe_allow_html=True)
 
 st.title("How the park agent was tested")
 st.caption(
@@ -184,23 +179,14 @@ pick = RUNS[RUNS["category"] == cat]
 qid = st.selectbox("Question", pick["id"], format_func=lambda i: RUNS.set_index("id").at[i, "question"])
 r = RUNS.set_index("id").loc[qid]
 
-blocked, out = r["route"] == "blocked", r["route"] == "out_of_scope"
+blocked = r["route"] == "blocked"
 n_err = sum(t["error"] for t in r["tools"])
-grounded = r["checks"].get("grounded")
-steps = [
-    ("Input screen", "Blocked" if blocked else "Passed", "bad" if blocked else ""),
-    ("Supervisor", "Skipped" if blocked else ROUTE_NAMES[r["route"]], "off" if blocked else ""),
-    ("Specialists", f"{len(r['tools'])} tool call{'s' if len(r['tools']) != 1 else ''}" + (f", {n_err} error{'s' if n_err > 1 else ''}" if n_err else "")
-     if r["tools"] else "Skipped", "" if r["tools"] else "off"),
-    ("Writer", "Skipped: fixed reply" if out else "Skipped" if blocked else "Streamed the answer",
-     "off" if blocked or out else ""),
-    ("Number check", "Passed" if grounded else "Nothing to check" if grounded is None else "Flagged",
-     "off" if grounded is None else "" if grounded else "bad"),
-    ("Checkpoint", "Saved", ""),
-]
-flow = '<span class="arrow">→</span>'.join(
-    f'<div class="step {cls}"><b>{html.escape(name)}</b><span>{html.escape(what)}</span></div>' for name, what, cls in steps)
-st.markdown(f'<div class="flow">{flow}</div>', unsafe_allow_html=True)
+# The diagram shows how this test went; the button plays it step by step (agent_flow.py, no model called).
+play = st.button("Play this test step by step", key="replay-play", icon=":material/play_arrow:")
+if play:
+    st.session_state["replay-nonce"] = st.session_state.get("replay-nonce", 0) + 1
+st.markdown(agent_flow.diagram(agent_flow.runs()[qid], st.session_state.get("replay-nonce", 0), animate=play),
+            unsafe_allow_html=True)
 
 left, right = st.columns([1.25, 1], gap="large")
 with left:
