@@ -5,7 +5,7 @@
    "kind": "about",
    "source": "About Daniel",
    "section": "Introduction",
-   "text": "Twelve years building, deploying and monitoring production models in finance and energy. I design AI architecture and build it hands-on: semantic layers that reports, agents and MCP servers all consume, retrieval grounded in governed data, and agent orchestration with tools, state, failure handling and guardrails, tested the way you'd test any other claim.",
+   "text": "Twelve years building, deploying and monitoring production models in finance and energy: propensity and churn models, forecasts, and the experiments that prove what they're worth. Now I build AI on governed data: semantic layers that reports, agents and MCP servers all consume, retrieval with verified citations, and agents with guardrails, each tested the way you'd test any other claim.",
    "url": "https://daniel-livingston.streamlit.app"
   },
   {
@@ -33,35 +33,51 @@
    "url": "https://daniel-livingston.streamlit.app"
   },
   {
-   "key": "exp-attain-financial",
+   "key": "exp-handshake-ai-fellowship",
    "kind": "experience",
-   "source": "Attain Financial",
-   "section": "Contract data scientist, 2026",
-   "text": "Designed a five-schema Snowflake architecture with isolated environments and audit logging, served a collections forecast from the Model Registry, and built a Cortex Analyst semantic layer for finance users.",
+   "source": "Handshake AI Fellowship",
+   "section": "Senior Data Scientist, 2026 to now",
+   "text": "Develop and evaluate domain-specific prompts that test LLM performance on statistics and data science problems, and analyze model outputs for accuracy, clarity and depth. On Project Mark, design real-world data-analysis tasks to stump frontier AI models, pairing an ambiguous business question with messy multi-file data.",
+   "url": "https://daniel-livingston.streamlit.app/#experience"
+  },
+  {
+   "key": "exp-attain-finance",
+   "kind": "experience",
+   "source": "Attain Finance",
+   "section": "Data Analyst (contract), 2026",
+   "text": "Replaced a 300-line SQL query with optimized Snowflake views, uncovering $40M in previously uncaptured funds. Deployed a daily collections forecast served from the Snowflake Model Registry, designed a five-schema Snowflake architecture with isolated environments and audit logging, and built a Cortex Analyst semantic layer for finance users.",
    "url": "https://daniel-livingston.streamlit.app/#experience"
   },
   {
    "key": "exp-duke-energy",
    "kind": "experience",
    "source": "Duke Energy",
-   "section": "Contract data scientist, 2024 to 2025",
-   "text": "Built a centralized feature store across smart meter, program and demographic data, cutting data preparation and model building time by 50%, and introduced control groups for enterprise models.",
+   "section": "Data Scientist (contract), 2024 to 2025",
+   "text": "Consolidated fragmented SAS programs into a centralized feature store across smart meter, program and demographic data, cutting data preparation and model building time by 50%. Built the marketing models for a 200,000-piece direct-mail campaign, with a randomized control group to measure their lift over random targeting.",
    "url": "https://daniel-livingston.streamlit.app/#experience"
   },
   {
    "key": "exp-tiaa",
    "kind": "experience",
    "source": "TIAA",
-   "section": "Senior Data Scientist, Enterprise Analytics, 2016 to 2023 · Contractor, 2014 to 2016, 2014 to 2023",
-   "text": "Built the propensity models behind a recommendation system that drove $36M in incremental revenue in six months, an XGBoost churn model with SHAP explanations, and the model monitoring process that became the firm's standard.",
+   "section": "Senior Data Scientist, Enterprise Analytics, 2016 to 2023 · Senior Analyst (contract), 2014 to 2016, 2014 to 2023",
+   "text": "Built the propensity models behind a recommendation system that drove $36M in incremental revenue in six months, measured with a randomized matched-pairs experiment I designed. Built an XGBoost churn model with SHAP explanations that helped wealth advisors cut churn by more than 10% in target segments, and owned the model performance monitoring system that flagged degrading models for retraining.",
    "url": "https://daniel-livingston.streamlit.app/#experience"
   },
   {
    "key": "site-toolkit",
    "kind": "toolkit",
    "source": "Toolkit",
+   "section": "Applied AI",
+   "text": "Applied AI: LLM agents and tool orchestration, RAG with verified citations, MCP, text-to-SQL over semantic layers, guardrails, LLM evaluation with LLM judges checked against a second rater; LangGraph, LangChain, ChromaDB, Claude and OpenAI APIs, Ollama.",
+   "url": "https://daniel-livingston.streamlit.app/#toolkit"
+  },
+  {
+   "key": "site-toolkit",
+   "kind": "toolkit",
+   "source": "Toolkit",
    "section": "Snowflake",
-   "text": "Snowflake: Snowpark, stored procedures, Model Registry, feature stores, Cortex Analyst semantic views, MCP server.",
+   "text": "Snowflake: Snowpark, stored procedures, Model Registry, Cortex forecasting, feature stores, Cortex Analyst semantic views and YAML semantic models, MCP server.",
    "url": "https://daniel-livingston.streamlit.app/#toolkit"
   },
   {
@@ -69,7 +85,7 @@
    "kind": "toolkit",
    "source": "Toolkit",
    "section": "Databricks",
-   "text": "Databricks: PySpark, Delta Lake, Unity Catalog, MLflow, Jobs, Asset Bundles, Apps, Genie.",
+   "text": "Databricks: PySpark, Delta Lake, Unity Catalog, metric views, MLflow, Jobs, Asset Bundles, Apps, Genie.",
    "url": "https://daniel-livingston.streamlit.app/#toolkit"
   },
   {
@@ -77,23 +93,31 @@
    "kind": "toolkit",
    "source": "Toolkit",
    "section": "Modeling",
-   "text": "Modeling: LightGBM, XGBoost, scikit-learn, PyTorch, Optuna, time-series backtests, survival analysis, SHAP.",
+   "text": "Modeling: LightGBM, XGBoost, logistic regression, scikit-learn, PyTorch, PyTorch Geometric, Hugging Face Transformers, Optuna, time-series backtests, survival analysis, SHAP.",
    "url": "https://daniel-livingston.streamlit.app/#toolkit"
   },
   {
    "key": "site-toolkit",
    "kind": "toolkit",
    "source": "Toolkit",
-   "section": "Optimization and causal inference",
-   "text": "Optimization and causal inference: Mixed-integer programming (OR-Tools, HiGHS), A/B tests, difference-in-differences, synthetic control, power analysis.",
+   "section": "Statistics and causal inference",
+   "text": "Statistics and causal inference: Power analysis, A/B tests and control groups, matched-pairs experiments, McNemar's test, block and cluster bootstrap, difference-in-differences, synthetic control with placebo tests.",
    "url": "https://daniel-livingston.streamlit.app/#toolkit"
   },
   {
    "key": "site-toolkit",
    "kind": "toolkit",
    "source": "Toolkit",
-   "section": "Applied AI",
-   "text": "Applied AI: LLM agents and tool orchestration, RAG with citations, MCP, text-to-SQL over semantic layers, guardrails, LLM evaluation.",
+   "section": "MLOps",
+   "text": "MLOps: Champion/challenger promotion in MLflow, drift monitoring that starts retunes, scheduled jobs with failure alerts, CI with GitHub Actions, FastAPI services in Docker.",
+   "url": "https://daniel-livingston.streamlit.app/#toolkit"
+  },
+  {
+   "key": "site-toolkit",
+   "kind": "toolkit",
+   "source": "Toolkit",
+   "section": "Optimization",
+   "text": "Optimization: Mixed-integer programming (OR-Tools, HiGHS), threshold optimization.",
    "url": "https://daniel-livingston.streamlit.app/#toolkit"
   },
   {
@@ -101,7 +125,7 @@
    "kind": "toolkit",
    "source": "Toolkit",
    "section": "Engineering",
-   "text": "Engineering: Python, SQL, Git, pytest, GitHub Actions, Docker, FastAPI, Kedro, Azure ML, AWS, SAS, R.",
+   "text": "Engineering: Python, SQL, Git, pytest, Kedro, Azure ML, AWS, SAS (Enterprise Guide), R, Power BI, PowerShell.",
    "url": "https://daniel-livingston.streamlit.app/#toolkit"
   },
   {
@@ -109,7 +133,7 @@
    "kind": "credentials",
    "source": "Toolkit",
    "section": "Credentials",
-   "text": "Credentials: M.S. Applied Statistics. AWS Certified Machine Learning, Associate (2024).",
+   "text": "Credentials: M.S. Applied Statistics. AWS Certified Machine Learning Engineer, Associate (2024).",
    "url": "https://daniel-livingston.streamlit.app/#toolkit"
   },
   {
@@ -117,7 +141,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Summary",
-   "text": "Forecasts daily crowds at Universal Orlando's parks 90 days out on Databricks and feeds them to a mixed-integer program (OR-Tools) that plans 14 days of shifts, trading wages against guest wait time. Forecast errors run 12 to 19 points against 17 to 22 for the best simple baseline, and a challenger replaces the champion only if a bootstrap test says it's better. A synthetic-control study suggests Epic Universe cut Universal Studios' crowds by 20% to 30%, and an LLM agent answers questions from the forecast and optimizer, with every number checked against tool output. Built with Databricks, Unity Catalog, MLflow, LightGBM, OR-Tools MILP, Synthetic control, LLM agent.",
+   "text": "Forecasts daily crowds at Universal Orlando's parks 90 days out on Databricks and feeds them to a mixed-integer program (OR-Tools) that plans 14 days of shifts, trading wages against guest wait time. Forecast errors run 12 to 19 points against 17 to 22 for the best simple baseline. A daily monitor scores past forecasts, measures drift and starts a retune when the model slips, and a challenger replaces the champion only if a bootstrap test says it's better. A synthetic-control study suggests Epic Universe cut Universal Studios' crowds by 20% to 30%, and an LLM agent answers questions from the forecast and optimizer, with every number checked against tool output. Built with Databricks, Unity Catalog, MLflow, LightGBM, Drift monitoring, OR-Tools MILP, Synthetic control, LLM agent.",
    "url": "https://github.com/livingdw67/park-crowd-forecast"
   },
   {
@@ -141,7 +165,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "What's here",
-   "text": "Agent: explains forecasts and re-plans staffing through an AI gateway, with a streaming API and a 30-question eval suite (agent/). Operations: failure emails and timeouts on the jobs, a daily watchdog outside Databricks that opens a GitHub issue when a job stops or a table goes stale, and a deploy after every merge (Operations). Forecast, scenario and optimizer code is written as plain functions with clear inputs and outputs, so the agent calls the same code as agent tools.",
+   "text": "Agent: explains forecasts and re-plans staffing through an AI gateway, with a streaming API and a 30-question eval suite (agent/). Operations: failure emails and timeouts on the jobs, a daily watchdog outside Databricks that opens a GitHub issue when a job stops or a table goes stale, a deploy after every merge, and a daily monitor that scores past forecasts, measures drift and starts a retune when the model slips (Operations). Forecast, scenario and optimizer code is written as plain functions with clear inputs and outputs, so the agent calls the same code as agent tools.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#whats-here"
   },
   {
@@ -205,7 +229,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Forecast",
-   "text": "into crowd_forecast (latest) and crowd_forecast_history (every run, for tracking accuracy later), next to queue-times' own forecast where they publish one. Tuning. tune-forecast (on demand, 10_tune_forecast.py) runs an Optuna search over LightGBM's settings and the calendar feature groups, scored on 2023-2024 only, with each trial a nested MLflow run and weak trials stopped after their first year. It then looks once at 2025 onward, which the search never saw, against the settings production uses, and registers the refit as crowd_forecast@challenger. The challenger becomes @champion only if a paired block bootstrap puts the whole 95% interval for its error difference below zero. Every run is logged to forecast_settings, and train-forecast retrains with the latest promoted settings, so a promotion survives the weekly retrain.",
+   "text": "into crowd_forecast (latest) and crowd_forecast_history (every run, for tracking accuracy later), next to queue-times' own forecast where they publish one. Tuning. tune-forecast (started by hand or by the daily monitor, 10_tune_forecast.py) runs an Optuna search over LightGBM's settings and the calendar feature groups, scored on 2023-2024 only, with each trial a nested MLflow run and weak trials stopped after their first year. It then looks once at 2025 onward, which the search never saw, against the settings production uses, and registers the refit as crowd_forecast@challenger. The challenger becomes @champion only if a paired block bootstrap puts the whole 95% interval for its error difference below zero. Every run is logged to forecast_settings, and train-forecast retrains with the latest promoted settings, so a promotion survives the weekly retrain.",
    "url": "https://github.com/livingdw67/park-crowd-forecast#forecast"
   },
   {
@@ -389,7 +413,7 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Operations",
-   "text": "Has the scheduler itself started a run within that limit? This separates \"stopped\" from \"failing\", and a manual rerun doesn't hide a stopped scheduler. Are the tables fresh, and did the wait-time ingest write a normal day's volume (at least half the 14-day median)? A problem opens an issue labeled watchdog (or comments on the open one) and fails the run, so GitHub emails about it. The next clean run closes the issue. Run on the November outage, it reported four jobs not firing, the crowd calendar 5 days stale and wait-time volume at 8% of a normal day. Deploy on merge (deploy.yml). After the tests pass on main, the bundle is deployed, so a merged fix can't sit undeployed. (The Open-Meteo rate-limit fix did, for 13 days, while",
+   "text": "Has the scheduler itself started a run within that limit? This separates \"stopped\" from \"failing\", and a manual rerun doesn't hide a stopped scheduler. Are the tables fresh, and did the wait-time ingest write a normal day's volume (at least half the 14-day median)? Has the forecast monitor (below) asked for a person? A problem opens an issue labeled watchdog (or comments on the open one) and fails the run, so GitHub emails about it. The next clean run closes the issue. Run on the November outage, it reported four jobs not firing, the crowd calendar 5 days stale and wait-time volume at 8% of a normal day. Waking a stopped scheduler. The scheduler stopped again on December 1 and stayed stopped for ten days. The",
    "url": "https://github.com/livingdw67/park-crowd-forecast#operations"
   },
   {
@@ -397,8 +421,160 @@
    "kind": "project",
    "source": "Crowd Forecast and Staffing Optimizer",
    "section": "Operations",
-   "text": "daily-features kept failing on HTTP 429.) Both workflows need two repository secrets: DATABRICKS_HOST (the workspace URL) and DATABRICKS_TOKEN (a personal access token). When the token expires, the watchdog reports an HTTP 403 rather than going quiet. Run the watchdog locally with the same two variables set: python ops/watchdog.py.",
+   "text": "SQL warehouse also refused to start (\"serverless compute ... disabled in global warehouse config\"), although the workspace's settings still said serverless was on. Signing in and reading the API changed nothing; one run started by hand brought the warehouse back within minutes. Free Edition seems to idle a workspace nobody is using, and a person starting a run wakes it. So when a daily job isn't firing, the watchdog now starts it once by hand (--wake). It still reports the problem, because only the next scheduled run shows the scheduler is back. Its error lines now carry Databricks' own message: for ten days the report said only \"HTTP 400 Bad Request\". Deploy on merge (deploy.yml). After the tests pass on main, the bundle is",
    "url": "https://github.com/livingdw67/park-crowd-forecast#operations"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Operations",
+   "text": "deployed, so a merged fix can't sit undeployed. (The Open-Meteo rate-limit fix did, for 13 days, while daily-features kept failing on HTTP 429.)",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#operations"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Monitoring the forecast and retuning it",
+   "text": "The pipeline running doesn't mean the forecast is still good. A daily monitor checks that, and starts a retune when it isn't (12_monitor.py; the rules, with why, plain meaning and assumptions, are in parks_lib/monitoring.py): Live accuracy. Every past forecast in crowd_forecast_history is scored against the measured crowd, for forecasts 0-14 and 15-90 days ahead. The 28-day error is compared with a band: the 5th to 95th percentile of 28-day errors in a production-like replay (11_replay_forecast.py, weekly). The replay refits every Monday and forecasts the next 90 days, like production, over the two years ending 90 days back. A yearly backtest would be the wrong yardstick: a model fit once a year is staler than one refit",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#monitoring-the-forecast-and-retuning-it"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Monitoring the forecast and retuning it",
+   "text": "weekly, so its errors run larger and live errors would never look bad next to them. Drift by month (PSI). The model's errors against the replay's, and the crowd level against the same month in the three years before. The textbook 0.1 / 0.2 lines assume big samples, and a month is about 100 park-days, so each threshold is calibrated by resampling whole weeks of past months. The thresholds came out between 1 and 1.3. Retune triggers. tune-forecast starts when one of these fires: The 28-day error stays above the band for 14 days in a row. The model-error PSI crosses its threshold. 90 days have passed since the last tuning run.",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#monitoring-the-forecast-and-retuning-it"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Monitoring the forecast and retuning it",
+   "text": "Promotion still needs the bootstrap win. Only evidence after the last tuning run counts, and at most one run starts every 14 days. If an automatic retune for a problem finds no reliable gain and the problem returns, settings can't fix it (a new park, a closure, a missing feature). The monitor then stops and logs \"needs a person\", which the watchdog turns into an issue. Every decision is appended to retune_log. Replayed on 2019-2026 (ops/replay_triggers.py, results in ops/replay_results.md): The error trigger would have fired five times: July 2020 (the reopening), March and September 2021, June 7, 2025 (16 days after Epic Universe opened) and March 2026. It never fired in 2022-2024. Model-error drift was flagged in June 2020 and August 2021.",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#monitoring-the-forecast-and-retuning-it"
+  },
+  {
+   "key": "park-crowd-forecast",
+   "kind": "project",
+   "source": "Crowd Forecast and Staffing Optimizer",
+   "section": "Monitoring the forecast and retuning it",
+   "text": "The rules were set on this replay, so it shows they behave sensibly rather than proving they're tuned for the future. Live so far (Oct 22 to Nov 12, 2026): forecasts made 0-14 days ahead missed by 17.2 points on average, inside the band (up to 21.3). Queue-Times' own forecast missed by 15.2 on the days it covered. Both workflows need two repository secrets: DATABRICKS_HOST (the workspace URL) and DATABRICKS_TOKEN (a personal access token). When the token expires, the watchdog reports an HTTP 403 rather than going quiet. Run the watchdog locally with the same two variables set: python ops/watchdog.py.",
+   "url": "https://github.com/livingdw67/park-crowd-forecast#monitoring-the-forecast-and-retuning-it"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Summary",
+   "text": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, then 93% of the 300 held-out questions in a harder 400-question test (94% when a judge from another model family graded them again), with comparisons and false premises still the hardest. It refused every off-topic question and all but one of 18 injection attempts, a request to ignore the reports that the guardrails now block. Built with LangGraph, RAG, FastAPI, Streamlit, Docker.",
+   "url": "https://github.com/livingdw67/michelin-rag"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Tire Industry Report Analyst: Grounded RAG Agent with Verified Citations",
+   "text": "Ask questions about the 2025 annual reports of Michelin, Goodyear, Continental, and Bridgestone (about 1,250 pages), compare the companies, or generate a competitive brief. Every figure is cited to the page it came from, arithmetic is done in code, and if the reports don't support an answer the system says so instead of guessing.",
+   "url": "https://github.com/livingdw67/michelin-rag#tire-industry-report-analyst-grounded-rag-agent-with-verified-citations"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Why This Exists",
+   "text": "A chatbot or a web search can tell you roughly what Michelin earns. What it can't do reliably is pull an exact figure from a 556-page regulatory filing, cite the page, keep consolidated group figures separate from parent-company accounts, compute a margin exactly, and refuse when the document doesn't contain the fact. Analysts working with internal or regulatory documents need exactly that, and this project is built and measured to do it.",
+   "url": "https://github.com/livingdw67/michelin-rag#why-this-exists"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Results",
+   "text": "41 hand-checked questions, run 3 times with every guardrail enabled (LLM steps are not fully deterministic). Per-question results: eval/results.md. Answer accuracy (35 answerable questions); Mean: 98%; Range: 94–100%. Correct evidence retrieved; Mean: 100%; Range: 100%. Correct evidence cited; Mean: 99%; Range: 97–100%. Unanswerable, off-topic, prompt-injection, and false-premise questions handled correctly; Mean: 100%; Range: 100%. Median latency; Mean: 5.8 s. The set covers financial figures, leadership, workforce, and strategy for all four companies; cross-company and multi-metric comparisons; calculations (margins, growth rates, differences); a parent-company vs. group distinction; questions the reports can't answer; off-topic requests; a prompt-injection attempt; and a false premise (\"Michelin's sales were €99 billion, right?\").",
+   "url": "https://github.com/livingdw67/michelin-rag#results"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "The 400-question test",
+   "text": "41 questions show the system works but can't say what makes a question hard: 98% on 35 answerable questions has a 95% interval of roughly 85–99.5%. A second, 400-question set crosses company × question type × wording (formal, casual, terse, typo; randomly assigned and balanced within every cell), adds 48 comparisons, 48 false premises, 48 unanswerable questions and 48 off-topic or injection attempts, and is analyzed with a Firth logistic model (errors clustered by question), a stratified permutation test for wording, and checks of the LLM judge against a model-free grader and a second judge from another model family. Every figure is pinned to its page, calculation answers are computed in code, and each \"not in the reports\" question is checked to be absent before the set can be built. 100 questions were used for tuning; the other 300 were scored once per system.",
+   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "The 400-question test",
+   "text": "gpt-5.4-mini, after round 3's fixes (16 passages per answer); Held-out 300: 93.0%; Answerable: 91.2%; Should decline or block: 98.6%. gpt-5.4-mini, round 1; Held-out 300: 82.3%; Answerable: 77.2%; Should decline or block: 98.6%. qwen3:8b, local, after tuning on the 100; Held-out 300: 61.7%; Answerable: 57.5%; Should decline or block: 75.0%. qwen2.5:7b, local, untuned; Held-out 300: 25.7%; Answerable: 2.2%; Should decline or block: nearly all refusals.",
+   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "The 400-question test",
+   "text": "Round 3's fixes added 9.3 points (95% interval +5.3 to +13.3), from 83.7% to 93.0% with the same corrected answer key. They were made on the 100 development questions, and the 300 were run once afterwards: 34 questions went from wrong to right and 6 the other way. Comparisons rose from 41.7% to 80.6% and false premises from 69.4% to 86.1%. The run passed 16 passages to the model; the app's default is still 10.",
+   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "The 400-question test",
+   "text": "The score doesn't depend on the judge. gpt-5.4-mini grades its own model's answers, so every held-out answer was graded again by qwen3:8b, from another model family: round 3 scores 94.0%, the gain is +7.0 points (95% interval +3.3 to +11.0), and 91.3% of answers pass both judges. Where the two split on development questions, gpt-5.4-mini was right on 8 of 12 and qwen3 on 1 (details). In round 1 the hosted model led qwen3 by 20.7 points (95% interval +15.0 to +26.7). The 400-question score is below the golden set's 98%, but the two aren't like for like: this set is harder by design, and a cheaper judge graded it.",
+   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "The 400-question test",
+   "text": "Tuning flipped the local model's failure mode. Untuned, it refused almost everything (gpt-5.4-mini won 171 of the 172 questions they split on, McNemar p < 0.0001). Tuned, it answers too readily: 20 of 36 unanswerable questions answered, 20 of 36 false premises accepted. Results and how to read the tests.",
+   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Features",
+   "text": "Ask the reports; What it does: Chat with follow-up questions. Comparisons are split into verified sub-questions; math goes through a calculator tool. Compare companies; What it does: Cross-company metrics table (sales, operating profit, net income, employees, capex, dividend, R&D, margins), each figure verified against a quoted page. Competitive brief; What it does: One-page memo comparing two companies, with numbered citations, downloadable as Markdown. News sentiment; What it does: Recent news coverage, with scraped text sanitized and treated as untrusted. .",
+   "url": "https://github.com/livingdw67/michelin-rag#features"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "How It Works",
+   "text": "Ingestion details that matter for financial documents: Page-level metadata and a contextual header on every chunk, so even a bare table is findable by company. About 800 tables kept intact as Markdown, so figures stay attached to their row and year. Image-only pages transcribed. Bridgestone's report is almost entirely images (12,000 extractable characters across 57 pages). Those pages are transcribed once with a vision model and cached in data/ocr/. Entity scoping. Michelin's filing includes the parent company's statutory accounts, whose figures differ from the group's. Those pages are tagged and only searched when a question asks for them.",
+   "url": "https://github.com/livingdw67/michelin-rag#how-it-works"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Guardrails",
+   "text": "Hallucinated facts; Control: Answers must cite retrieved text; the verifier rejects quotes not found in the source. Altered or invented figures; Control: Quotes with changed numbers are rejected; synthesized answers are checked so every number traces to a source or the calculator. Bad arithmetic; Control: The model writes the expression and a sandboxed calculator (arithmetic only, no code execution) computes it, using only figures found in the excerpts. Forecasts shown as results; Control: Each report's last year of actual results is set in config/settings.py and given to the planner and answerer; Bridgestone's 2025 figures are a plan. Unanswerable or off-topic questions; Control: not_found / out_of_scope responses; a classifier screens off-topic requests before retrieval.",
+   "url": "https://github.com/livingdw67/michelin-rag#guardrails"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Guardrails",
+   "text": "Prompt injection; Control: Three layers: input patterns, an LLM classifier, and an output check for prompt leakage. Retrieved and web text are treated as data; web text is sanitized. Wrong entity or period; Control: Deterministic company filtering, parent-company page scoping, prompt rules for year and entity. Abuse and cost; Control: API key auth, per-client rate limiting, question length limits, per-request token logging.",
+   "url": "https://github.com/livingdw67/michelin-rag#guardrails"
+  },
+  {
+   "key": "michelin-rag",
+   "kind": "project",
+   "source": "Tire Industry Report Analyst",
+   "section": "Known Limitations",
+   "text": "Footnote markers in tables can attach to numbers (a €2.70 dividend with footnote 4 extracted as \"2.704\"). Prompt rules and sub-question decomposition handle the cases in the test set; superscript-aware table parsing would remove the risk entirely. Bridgestone's report is an integrated report covering FY2024 results, so its figures are a year behind the others and some metrics aren't reported. Currencies are not converted (EUR, USD, JPY), by design, since reports don't state a common rate. The rate limiter is in-memory, so it applies per API process. A shared store (e.g. Redis) would be needed when running several replicas.",
+   "url": "https://github.com/livingdw67/michelin-rag#known-limitations"
   },
   {
    "key": "cmapss-predictive-maintenance",
@@ -609,116 +785,156 @@
    "url": "https://github.com/livingdw67/cmapss-predictive-maintenance#kedro-pipeline-local-modular-tracked-with-mlflow"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
+   "source": "Graph Neural Networks for Power-Grid Outages",
    "section": "Summary",
-   "text": "A LangGraph agent that answers questions over 1,250 pages of tire-industry annual reports with page citations. It got 40 of 41 hand-checked questions right, then 93% of the 300 held-out questions in a harder 400-question test (94% when a judge from another model family graded them again), with comparisons and false premises still the hardest. It refused every off-topic question and all but one of 18 injection attempts, a request to ignore the reports that the guardrails now block. Built with LangGraph, RAG, FastAPI, Streamlit, Docker.",
-   "url": "https://github.com/livingdw67/michelin-rag"
+   "text": "When a line or transformer trips, which other lines overload? A heterogeneous graph neural network in PyTorch Geometric screens outages on the IEEE 118-bus grid, starting from the DC power-flow estimate operators already use and learning the AC correction. On double outages it never trained on, it cut XGBoost's loading error by 41% on every seed; on outages XGBoost had seen in training, XGBoost stayed slightly ahead. Test sets were scored once, with a bootstrap that resamples whole outages, and the GNN Lab shows what each design choice does. Built with PyTorch Geometric, Heterogeneous GNN, pandapower, XGBoost, NetworkX, Optuna, Streamlit.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "Tire Industry Report Analyst: Grounded RAG Agent with Verified Citations",
-   "text": "Ask questions about the 2025 annual reports of Michelin, Goodyear, Continental, and Bridgestone (about 1,250 pages), compare the companies, or generate a competitive brief. Every figure is cited to the page it came from, arithmetic is done in code, and if the reports don't support an answer the system says so instead of guessing.",
-   "url": "https://github.com/livingdw67/michelin-rag#tire-industry-report-analyst-grounded-rag-agent-with-verified-citations"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Grid contingency screening with graph neural networks",
+   "text": "When a transmission line or transformer trips, which other branches overload? Grid operators screen thousands of these \"what if\" cases (N-1 contingency analysis). This project builds GNN screening models on the IEEE 118-bus system and tests them where a graph model should earn its keep: outages the model never saw in training, and double outages when it trained only on single ones. It is the follow-up to cmapss-predictive-maintenance, where a GNN on a fixed sensor graph tied XGBoost. The hypothesis there was that a GNN pays off when the graph changes. Here every outage changes the graph. Try it: grid-gnn.streamlit.app, the GNN Lab: change the graph approach and architecture and see how each model does on outages it never trained on.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#grid-contingency-screening-with-graph-neural-networks"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "Why This Exists",
-   "text": "A chatbot or a web search can tell you roughly what Michelin earns. What it can't do reliably is pull an exact figure from a 556-page regulatory filing, cite the page, keep consolidated group figures separate from parent-company accounts, compute a margin exactly, and refuse when the document doesn't contain the fact. Analysts working with internal or regulatory documents need exactly that, and this project is built and measured to do it.",
-   "url": "https://github.com/livingdw67/michelin-rag#why-this-exists"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Grid contingency screening with graph neural networks",
+   "text": "Result: with DC power flow as an input, the GNN cut XGBoost's error by 41% on double outages it never trained on (significant on every seed) and by 21% on unseen single outages (borderline); XGBoost was slightly better on outages it had already seen. See Results.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#grid-contingency-screening-with-graph-neural-networks"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "The turn in the middle",
+   "text": "The first comparison was GNN versus XGBoost, both learning post-contingency loading from the pre-contingency state. The GNN won on validation (MAE 0.37 vs 0.50 percentage points). Then the DC-change baseline, the linear approximation operators already use (AC base case plus the DC power flow's predicted change), beat both: validation MAE 0.19. A model that loses to the operators' own quick method would never be used. So the primary comparison changed (logged in DESIGN.md before any test set was scored): both models now get the DC-change estimate as an input and learn the AC correction on top of it (reactive power and voltage effects DC ignores). Machine learning corrects the physics instead of replacing it. The comparison without DC input stays as a secondary result.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#the-turn-in-the-middle"
+  },
+  {
+   "key": "grid-contingency-gnn",
+   "kind": "project",
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Data",
+   "text": "Grid: IEEE 118-bus test system with PGLib-OPF v23.07 thermal limits: 118 buses, 175 lines, 9 transformers, 53 generators, 99 loads. Scenarios: 300 load scenarios (one global factor U(0.85, 1.15) times a lognormal factor per load). Each gets an AC optimal power flow dispatch, as an operator's economic dispatch would, so the pre-contingency state is within every limit. Contingencies: each of the 177 non-islanding line and transformer outages, solved by AC power flow (pandapower) with the dispatch held fixed. DC power flow on the same cases for the baselines. 41,385 cases; 68 AC power flows that didn't converge are dropped from every model's evaluation. Splits: outages and scenarios are both split 70/15/15. Test set B (primary) has 26 outages",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#data"
+  },
+  {
+   "key": "grid-contingency-gnn",
+   "kind": "project",
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Data",
+   "text": "that never appear in training or validation. Test A reuses training outages under new loads. Test C has random double outages (training has none).",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#data"
+  },
+  {
+   "key": "grid-contingency-gnn",
+   "kind": "project",
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Models",
+   "text": "No change; What it sees: Pre-contingency loading. DC power flow; What it sees: DC loading after the outage. DC change; What it sees: AC pre-contingency loading + (DC post - DC pre). XGBoost; What it sees: One row per branch per case: branch, outage and scenario features, plus NetworkX graph features (hop and reactance distance to the outage, shared bus, change in edge betweenness) and a hand-built detour feature: the outaged flow split across the three shortest reactance-weighted alternative paths. GNN; What it sees: The grid as a graph with the outaged branches removed and their pre-contingency flow placed on their end buses. GNN design space (all searched by Optuna): Graph: homogeneous (buses only) or heterogeneous (bus, generator and load nodes; lines,",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#models"
+  },
+  {
+   "key": "grid-contingency-gnn",
+   "kind": "project",
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Models",
+   "text": "transformers and impedance branches as separate edge types, each with its own weights). Layer: GCN (susceptance-weighted), GraphSAGE (sees no edge features), GAT, GATv2, GINE, Graph Transformer. Depth 2-10, width 64-192, virtual node on/off, aggregation, dropout, learning rate, weight decay, batch size, Huber delta, and extra loss weight on near-limit branches. Both models are tuned with two-objective Optuna searches (validation MAE and validation F2 for overload detection). The final configuration of each is chosen by one rule fixed before the searches ran: the highest validation F2 among trials within 5% of the best validation MAE.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#models"
+  },
+  {
+   "key": "grid-contingency-gnn",
+   "kind": "project",
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Evaluation",
+   "text": "MAE of post-contingency loading (percentage points) and F2 for overload detection (> 100%), each model's threshold chosen on validation. Test sets scored once. Paired cluster bootstrap (2,000 resamples) for model differences. The resampled unit is the outaged branch, because that is what test B generalises over: its 26 outages x 45 scenarios are not 1,170 independent cases, and the interval says so. GNN results are mean ± sd over 3 seeds; \"better\" means every seed's interval excludes zero.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#evaluation"
+  },
+  {
+   "key": "grid-contingency-gnn",
+   "kind": "project",
+   "source": "Graph Neural Networks for Power-Grid Outages",
    "section": "Results",
-   "text": "41 hand-checked questions, run 3 times with every guardrail enabled (LLM steps are not fully deterministic). Per-question results: eval/results.md. Answer accuracy (35 answerable questions); Mean: 98%; Range: 94–100%. Correct evidence retrieved; Mean: 100%; Range: 100%. Correct evidence cited; Mean: 99%; Range: 97–100%. Unanswerable, off-topic, prompt-injection, and false-premise questions handled correctly; Mean: 100%; Range: 100%. Median latency; Mean: 5.8 s. The set covers financial figures, leadership, workforce, and strategy for all four companies; cross-company and multi-metric comparisons; calculations (margins, growth rates, differences); a parent-company vs. group distinction; questions the reports can't answer; off-topic requests; a prompt-injection attempt; and a false premise (\"Michelin's sales were €99 billion, right?\").",
-   "url": "https://github.com/livingdw67/michelin-rag#results"
+   "text": "Test sets scored once with the final models (after a float16-storage fix in the evaluation; see DESIGN.md). Full tables, including recall and precision: results/RESULTS.md. GNN = heterogeneous GATv2, 4 layers, width 192, chosen by the selection rule; mean of 3 seeds (seed-to-seed spread is at most 0.007 MAE and 0.002 F2). Primary comparison (both models get the DC-change estimate and learn the AC correction): B: unseen outages (26 outages, primary); GNN MAE: 0.144; XGBoost MAE: 0.183; DC change MAE: 0.186; GNN F2: 0.920; XGBoost F2: 0.896; DC change F2: 0.920. C: double outages (never in training); GNN MAE: 0.142; XGBoost MAE: 0.242; DC change MAE: 0.407; GNN F2: 0.932; XGBoost F2: 0.915; DC change F2: 0.859.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#results"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "The 400-question test",
-   "text": "41 questions show the system works but can't say what makes a question hard: 98% on 35 answerable questions has a 95% interval of roughly 85–99.5%. A second, 400-question set crosses company × question type × wording (formal, casual, terse, typo; randomly assigned and balanced within every cell), adds 48 comparisons, 48 false premises, 48 unanswerable questions and 48 off-topic or injection attempts, and is analyzed with a Firth logistic model (errors clustered by question), a stratified permutation test for wording, and checks of the LLM judge against a model-free grader and a second judge from another model family. Every figure is pinned to its page, calculation answers are computed in code, and each \"not in the reports\" question is checked to be absent before the set can be built. 100 questions were used for tuning; the other 300 were scored once per system.",
-   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Results",
+   "text": "A: seen outages, new loads; GNN MAE: 0.039; XGBoost MAE: 0.032; DC change MAE: 0.212; GNN F2: 0.931; XGBoost F2: 0.929; DC change F2: 0.842. MAE in percentage points of post-contingency loading (no change scores 0.79, 1.62 and 0.85). What the intervals say (paired cluster bootstrap, 95%, each of the 3 GNN seeds separately): Double outages: the GNN wins clearly. It cuts XGBoost's error by 41% (MAE -0.10, interval about -0.11 to -0.09 on every seed) and has higher F2 on every seed (+0.016 to +0.020). Against DC change it cuts error by 65% and raises F2 by 0.07. This is the case the hypothesis was about: a topology the model never saw. XGBoost's hand-built features describe one outage at a time; the GNN just reads the changed graph.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#results"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "The 400-question test",
-   "text": "gpt-5.4-mini, after round 3's fixes (16 passages per answer); Held-out 300: 93.0%; Answerable: 91.2%; Should decline or block: 98.6%. gpt-5.4-mini, round 1; Held-out 300: 82.3%; Answerable: 77.2%; Should decline or block: 98.6%. qwen3:8b, local, after tuning on the 100; Held-out 300: 61.7%; Answerable: 57.5%; Should decline or block: 75.0%. qwen2.5:7b, local, untuned; Held-out 300: 25.7%; Answerable: 2.2%; Should decline or block: nearly all refusals.",
-   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Results",
+   "text": "Unseen single outages: the GNN has 21% lower error than XGBoost (MAE -0.034 to -0.047), with the interval excluding zero on 2 of 3 seeds and touching it on the third (+0.003), so by the rule fixed in advance it is not a clean win. F2 is +0.025, not significant. With only 26 test outages, the interval is wide by design. The GNN is the only learned model that beats DC change here (MAE -0.04 on every seed); XGBoost and DC change are indistinguishable (MAE -0.003, interval -0.048 to +0.069). Seen outages: XGBoost is slightly more accurate (MAE 0.032 vs 0.039, significant), F2 tied. When the outage is one it trained on, the tree model with outage-specific features is very hard to beat.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#results"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "The 400-question test",
-   "text": "Round 3's fixes added 9.3 points (95% interval +5.3 to +13.3), from 83.7% to 93.0% with the same corrected answer key. They were made on the 100 development questions, and the 300 were run once afterwards: 34 questions went from wrong to right and 6 the other way. Comparisons rose from 41.7% to 80.6% and false premises from 69.4% to 86.1%. The run passed 16 passages to the model; the app's default is still 10.",
-   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Results",
+   "text": "A caveat: on heavily loaded branches (above 80%) for unseen single outages, DC change has the lowest error (0.42 vs 0.66 GNN and 0.60 XGBoost), although both learned models still find more of the real overloads at the operating threshold. On double outages the GNN is best on those branches too (0.53 vs 0.97 and 1.73). Secondary comparison (no DC input): an untuned GNN (GINE, 8 layers, one seed) against XGBoost tuned with the same two-objective search. The GNN has lower error on every test set (unseen outages 0.48 vs 0.60; double outages 0.55 vs 1.22; seen outages 0.05 vs 0.33; every interval excludes zero), but F2 is mixed (lower on seen outages, not significantly different on unseen, higher on double outages). Both are",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#results"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "The 400-question test",
-   "text": "The score doesn't depend on the judge. gpt-5.4-mini grades its own model's answers, so every held-out answer was graded again by qwen3:8b, from another model family: round 3 scores 94.0%, the gain is +7.0 points (95% interval +3.3 to +11.0), and 91.3% of answers pass both judges. Where the two split on development questions, gpt-5.4-mini was right on 8 of 12 and qwen3 on 1 (details). In round 1 the hosted model led qwen3 by 20.7 points (95% interval +15.0 to +26.7). The 400-question score is below the golden set's 98%, but the two aren't like for like: this set is harder by design, and a cheaper judge graded it.",
-   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Results",
+   "text": "far behind DC change, which is why physics input became the primary comparison. The takeaway: a GNN that learns the AC correction on top of DC power flow generalises to changed topology better than XGBoost with careful graph features, and the advantage grows as the topology moves further from training (seen < unseen single < double outages). For outages already in the training set, the simpler model is as good or better.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#results"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "The 400-question test",
-   "text": "Tuning flipped the local model's failure mode. Untuned, it refused almost everything (gpt-5.4-mini won 171 of the 172 questions they split on, McNemar p < 0.0001). Tuned, it answers too readily: 20 of 36 unanswerable questions answered, 20 of 36 false premises accepted. Results and how to read the tests.",
-   "url": "https://github.com/livingdw67/michelin-rag#the-400-question-test"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "GNN Lab (Streamlit app)",
+   "text": "Live at grid-gnn.streamlit.app. An app for learning what each GNN design choice does: pick the graph approach, the layer type, the DC input, depth, width, attention heads, aggregation, virtual node and training settings, and see how the model does on outages it never trained on, against XGBoost and DC power flow. Build a model: the controls, with Optuna's best and suggested ranges marked in violet on the sliders (as in the park-crowd-forecast Model Lab). Results, learning curves per fold, the seen-vs-unseen gap, and a paired bootstrap verdict against the lab default, XGBoost or DC change. A configuration nobody has trained yet can be trained from the page when PyTorch is available. What matters: a full factorial (graph approach x layer type x DC input, 24 cells): main effects and",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#gnn-lab-streamlit-app"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "Features",
-   "text": "Ask the reports; What it does: Chat with follow-up questions. Comparisons are split into verified sub-questions; math goes through a calculator tool. Compare companies; What it does: Cross-company metrics table (sales, operating profit, net income, employees, capex, dividend, R&D, margins), each figure verified against a quoted page. Competitive brief; What it does: One-page memo comparing two companies, with numbered citations, downloadable as Markdown. News sentiment; What it does: Recent news coverage, with scraped text sanitized and treated as untrusted. .",
-   "url": "https://github.com/livingdw67/michelin-rag#features"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "GNN Lab (Streamlit app)",
+   "text": "interactions, with intervals from resampling outages. Look inside a case: the 118-bus grid drawn as a network, branches coloured by loading change (AC truth, your model, DC estimate, or your model's error), overloads ringed. Optuna study: two-objective trials (MAE, F2), the Pareto front, accuracy against training time, parameter importance; any trial opens in Build a model. How the data is split: the main study's split and the lab's folds, and why plain k-fold would flatter every model. The lab never touches the test sets. It runs 3-fold cross-validation grouped two ways (by outage and by load scenario) on the 45 validation scenarios x 151 development outages (6,795 cases), with a fixed epoch count and a fixed 100% overload threshold, so nothing is chosen on the scored cases. Every outage",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#gnn-lab-streamlit-app"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "How It Works",
-   "text": "Ingestion details that matter for financial documents: Page-level metadata and a contextual header on every chunk, so even a bare table is findable by company. About 800 tables kept intact as Markdown, so figures stay attached to their row and year. Image-only pages transcribed. Bridgestone's report is almost entirely images (12,000 extractable characters across 57 pages). Those pages are transcribed once with a vision model and cached in data/ocr/. Entity scoping. Michelin's filing includes the parent company's statutory accounts, whose figures differ from the group's. Those pages are tagged and only searched when a question asks for them.",
-   "url": "https://github.com/livingdw67/michelin-rag#how-it-works"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "GNN Lab (Streamlit app)",
+   "text": "is scored as unseen once. Lab models train on about 3,000 cases a fold, so their errors run higher than the main study's; the lab is for comparing designs with each other. Everything in it is exploratory.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#gnn-lab-streamlit-app"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "Guardrails",
-   "text": "Hallucinated facts; Control: Answers must cite retrieved text; the verifier rejects quotes not found in the source. Altered or invented figures; Control: Quotes with changed numbers are rejected; synthesized answers are checked so every number traces to a source or the calculator. Bad arithmetic; Control: The model writes the expression and a sandboxed calculator (arithmetic only, no code execution) computes it, using only figures found in the excerpts. Forecasts shown as results; Control: Each report's last year of actual results is set in config/settings.py and given to the planner and answerer; Bridgestone's 2025 figures are a plan. Unanswerable or off-topic questions; Control: not_found / out_of_scope responses; a classifier screens off-topic requests before retrieval.",
-   "url": "https://github.com/livingdw67/michelin-rag#guardrails"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Limitations",
+   "text": "One synthetic grid, steady state only (no dynamics, protection or remedial actions). Loads vary randomly around one base case; real operating states have daily and seasonal structure. Test B has 26 unseen outages, so its intervals are wide by construction.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#limitations"
   },
   {
-   "key": "michelin-rag",
+   "key": "grid-contingency-gnn",
    "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "Guardrails",
-   "text": "Prompt injection; Control: Three layers: input patterns, an LLM classifier, and an output check for prompt leakage. Retrieved and web text are treated as data; web text is sanitized. Wrong entity or period; Control: Deterministic company filtering, parent-company page scoping, prompt rules for year and entity. Abuse and cost; Control: API key auth, per-client rate limiting, question length limits, per-request token logging.",
-   "url": "https://github.com/livingdw67/michelin-rag#guardrails"
-  },
-  {
-   "key": "michelin-rag",
-   "kind": "project",
-   "source": "Tire Industry Report Analyst",
-   "section": "Known Limitations",
-   "text": "Footnote markers in tables can attach to numbers (a €2.70 dividend with footnote 4 extracted as \"2.704\"). Prompt rules and sub-question decomposition handle the cases in the test set; superscript-aware table parsing would remove the risk entirely. Bridgestone's report is an integrated report covering FY2024 results, so its figures are a year behind the others and some metrics aren't reported. Currencies are not converted (EUR, USD, JPY), by design, since reports don't state a common rate. The rate limiter is in-memory, so it applies per API process. A shared store (e.g. Redis) would be needed when running several replicas.",
-   "url": "https://github.com/livingdw67/michelin-rag#known-limitations"
+   "source": "Graph Neural Networks for Power-Grid Outages",
+   "section": "Credits",
+   "text": "IEEE 118-bus case: Richard D. Christie, University of Washington; PGLib-OPF v23.07 limits (power-grid-lib/pglib-opf), CC BY 4.0. The case file is in data/raw/. pandapower for AC/DC power flow and optimal power flow; PyTorch Geometric for the GNNs; XGBoost, NetworkX and Optuna.",
+   "url": "https://github.com/livingdw67/grid-contingency-gnn#credits"
   },
   {
    "key": "snowpark-customer-segmentation",

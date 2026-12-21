@@ -28,10 +28,10 @@ A project can also have its own page inside the app, opened by a button on its c
 ### Top of the page
 
 Beside the headline:
-- **Ask about my work** (`ask_panel.py`), under the intro: a few of the `ask` page's questions as chips (`CHIPS`), each answered with the first two verbatim quotes and their sources. A link opens the `ask` page on the same question, with every question and source. It shares `ask_my_work.py` and `ask_corpus.json` with that page, so no model is called.
+- **Ask about my work** (`ask_panel.py`), under the intro: the visitor says what they're hiring for (Applied AI, Data science, Data platforms or Energy, in `LENSES`), and that lens's questions from the `ask` page show as chips, each answered with the first two verbatim quotes and their sources. A link opens the `ask` page on the same question, with every question and source. It shares `ask_my_work.py` and `ask_corpus.json` with that page, so no model is called. Quotes appear in the order each topic lists its `sources`, so put the strongest evidence first and the Toolkit line last.
 - **Ask the Fleet** (`FLEET` and `fleet_card()` in `streamlit_app.py`), on the right: the live Databricks app, with three of its own suggested questions, a button to the app and one to the `fleet-architecture` page.
 
-Under them, `PRINCIPLES` shows as a numbered strip.
+Under them, `IMPACT` shows four results from past jobs (confirmed resume figures only), then `PRINCIPLES` as a numbered strip.
 
 ### Architecture section
 

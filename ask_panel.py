@@ -15,16 +15,36 @@ import streamlit as st
 from ask_my_work import TOPICS, Index, Quote, answer
 
 BY_QUESTION = {topic.question: topic for topic in TOPICS}
-# The questions offered on the home page, in order, with the short label each chip shows.
-CHIPS = {
-    "How does he test AI systems?": "Testing AI",
-    "Has he built a RAG system?": "RAG",
-    "Has he built LLM agents?": "LLM agents",
-    "How does he keep an AI from making up numbers?": "No made-up numbers",
-    "What has he done with Snowflake?": "Snowflake",
-    "What has he done with Databricks?": "Databricks",
-    "What forecasting has he built?": "Forecasting",
-    "What business impact has he had?": "Business impact",
+# What the visitor is hiring for -> the questions offered for it, in order, with the short label each chip shows.
+LENSES = {
+    "Applied AI": {
+        "How does he test AI systems?": "Testing AI",
+        "Has he built a RAG system?": "RAG",
+        "Has he built LLM agents?": "LLM agents",
+        "What guardrails does he put on AI?": "Guardrails",
+        "How does he keep an AI from making up numbers?": "No made-up numbers",
+        "Has he worked on LLM evaluation?": "LLM evaluation",
+    },
+    "Data science": {
+        "What business impact has he had?": "Business impact",
+        "Does he run experiments and causal studies?": "Experiments",
+        "Has he built churn and customer-value models?": "Churn and customer value",
+        "What forecasting has he built?": "Forecasting",
+        "How does he run models in production?": "Production and monitoring",
+        "Has he used optimization?": "Optimization",
+    },
+    "Data platforms": {
+        "What has he done with Snowflake?": "Snowflake",
+        "What has he done with Databricks?": "Databricks",
+        "What has he done with semantic layers?": "Semantic layers",
+        "How does he run models in production?": "Production and monitoring",
+    },
+    "Energy": {
+        "What energy and utility work has he done?": "Energy and utilities",
+        "What forecasting has he built?": "Forecasting",
+        "Has he built graph neural networks?": "Graph neural networks",
+        "What's his predictive maintenance work?": "Predictive maintenance",
+    },
 }
 SHOWN = 2  # quotes per answer here; the full page shows them all
 
@@ -39,6 +59,7 @@ CSS = """
 .st-key-hero-ask p.ha-where { margin: 0 0 .4rem 0; }
 .st-key-hero-ask p.ha-title { margin: 0 0 1.4rem 0; }
 .st-key-hero-ask [data-testid="stButtonGroup"] button p { font-size: .84rem; }
+.st-key-hero-ask [data-testid="stWidgetLabel"] p { font-size: .8rem; color: var(--muted); font-weight: 500; }
 .ha-q { display: flex; justify-content: flex-end; margin: 0 0 .55rem 0; }
 .ha-q span { background: #1d3a4a; border: 1px solid #2f5a66; color: var(--ink); border-radius: 12px 12px 3px 12px;
   padding: .4rem .8rem; font-size: .92rem; max-width: 85%; }
@@ -76,9 +97,14 @@ def ask_panel(full_page) -> None:
     with st.container(key="hero-ask"):
         st.markdown('<p class="ha-where">Runs here · answers quoted word for word from my write-ups, no AI model</p>'
                     '<p class="ha-title">Ask about my work</p>', unsafe_allow_html=True)
-        first = next(iter(CHIPS))
-        picked = st.pills("Pick a question", list(CHIPS), format_func=CHIPS.get, default=first,
-                          key="hero-ask-topic", label_visibility="collapsed")
+        first_lens = next(iter(LENSES))
+        lens = st.segmented_control("What are you hiring for?", list(LENSES), default=first_lens,
+                                    key="hero-ask-lens") or first_lens
+        chips = LENSES[lens]
+        first = next(iter(chips))
+        # One pills widget per lens, so switching lens starts on that lens's first question.
+        picked = st.pills("Pick a question", list(chips), format_func=chips.get, default=first,
+                          key=f"hero-ask-topic-{lens}", label_visibility="collapsed")
         topic = BY_QUESTION[picked or first]
         quotes = answer(topic, load_index())
         st.markdown(f'<div class="ha-q"><span>{_text(topic.question)}</span></div>'
