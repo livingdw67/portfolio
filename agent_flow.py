@@ -212,7 +212,7 @@ def css(p: Plan, n: int, animate: bool = True) -> str:
 
 
 BASE_CSS = (
-    ".af-fig{overflow-x:auto;background:#0b1625;border:1px solid #3a5373;border-radius:10px;padding:14px;margin:0 0 .6rem 0}"
+    ".af-fig{overflow-x:auto;background:#0b1625;border:1px solid #3a5373;border-radius:10px;padding:14px;margin:0 0 1.1rem 0}"
     ".af-fig svg{display:block;width:100%;height:auto;min-width:860px}"
     ".af-s{fill:#1a2f4a;stroke:#3a5373;stroke-width:1px}"
     f".af-t{{fill:#f2f5f9;font:600 13.5px {FONT}}}"
@@ -227,7 +227,7 @@ BASE_CSS = (
     ".af-chip>.af-s{fill:#0e1a2b;stroke:#2b3f58}"
     ".af-gwbox>.af-s,.af-branch>.af-s{stroke-dasharray:5 4}"
     ".af-later{opacity:0}"
-    ".af-ans{background:#0e1a2b;border:1px solid #2b3f58;border-radius:10px;padding:.9rem 1.1rem;margin:0 0 .6rem 0}"
+    ".af-ans{background:#0e1a2b;border:1px solid #2b3f58;border-radius:10px;padding:.9rem 1.1rem;margin:0 0 1.1rem 0}"
     ".af-q{color:#9fb1c7;margin:0 0 .45rem 0;font-size:.95rem}"
     ".af-q b{color:#f2f5f9;font-weight:600}"
     ".af-a{color:#f2f5f9;font-size:1rem;line-height:1.7;margin:0}"
