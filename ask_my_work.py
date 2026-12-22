@@ -46,7 +46,7 @@ TOPICS = [
     # Applied AI
     Topic("How does he test AI systems?",
           "held-out questions blind grading tests power vendor baseline 30-question eval suite",
-          ("site-principles", "park-crowd-forecast", "michelin-rag")),
+          ("site-principles", "michelin-rag", "park-crowd-forecast")),
     Topic("Has he built a RAG system?", "RAG retrieval citations verified grounded page",
           ("michelin-rag", "site-toolkit")),
     Topic("Has he built LLM agents?",
