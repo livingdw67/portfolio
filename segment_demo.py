@@ -37,9 +37,11 @@ CSS = """
 .sa-where { font-size: .8rem; color: var(--muted); font-weight: 500; margin: 0; }
 .sa-title { font-family: var(--display); font-weight: 600; font-size: 1.35rem; line-height: 1.2; color: var(--ink);
   margin: .1rem 0 .2rem 0; }
-.sa-sub { color: var(--muted); font-size: .9rem; margin: 0 0 .35rem 0; line-height: 1.5; }
+/* Streamlit ends each markdown block with margin-bottom: -1rem, so the widget after one sits as far below it as the
+   block's own bottom margin: these leave room above the question pills, the answer box and the follow-up button. */
+.sa-sub { color: var(--muted); font-size: .9rem; margin: 0 0 1rem 0; line-height: 1.5; }
 .st-key-demo-segment [data-testid="stButtonGroup"] button p { font-size: .82rem; }
-.sa-q { display: flex; justify-content: flex-end; margin: .2rem 0 0 0; }
+.sa-q { display: flex; justify-content: flex-end; margin: .2rem 0 .45rem 0; }
 .sa-q span { background: #1d3a4a; border: 1px solid #2f5a66; color: var(--ink); border-radius: 12px 12px 3px 12px;
   padding: .45rem .8rem; font-size: .93rem; max-width: 85%; }
 [class*="st-key-sa-answer-"] { background: var(--surface); border: 1px solid var(--border); border-radius: 3px 12px 12px 12px;
@@ -53,7 +55,8 @@ CSS = """
   color: var(--muted); background: var(--paper); }
 .sa-meta span.good { border-color: #2f6b68; color: var(--teal); }
 .sa-meta span.bad { border-color: #7a3f3b; color: #e5736b; }
-.sa-note { color: var(--muted); font-size: .84rem; margin: .1rem 0 0 0; }
+.sa-note { color: var(--muted); font-size: .84rem; margin: .4rem 0 0 0; }
+.sa-end { padding-bottom: .75rem; }
 .st-key-demo-segment [data-testid="stExpander"] summary p { font-size: .88rem; }
 .st-key-demo-segment [data-testid="stPageLink"] p { font-size: .9rem; }
 </style>
@@ -92,10 +95,12 @@ def _turn(rec: dict) -> None:
     route = ROUTES.get(a["route"], a["route"]) + (" · declined" if a["declined"] else "")
     plan = f"Plan: {a['plan']['tool']}" if a.get("plan") else ""
     fixes = f"{len(a['adjust'])} fix{'es' if len(a['adjust']) > 1 else ''} by code" if a["adjust"] else ""
-    st.markdown(_chips([(route, ""), (plan, ""), (fixes, ""), _check_text(a["check"]), _verdict(a["verdict"])]),
-                unsafe_allow_html=True)
-    if a["verdict"] != "correct" and a["note"]:
-        st.markdown(f'<div class="sa-note">Grader\'s note: {html.escape(a["note"])}.</div>', unsafe_allow_html=True)
+    note = (f'<div class="sa-note">Grader\'s note: {html.escape(a["note"])}.</div>'
+            if a["verdict"] != "correct" and a["note"] else "")
+    # One block, so the room below it lands after the note when there is one
+    st.markdown('<div class="sa-end">'
+                + _chips([(route, ""), (plan, ""), (fixes, ""), _check_text(a["check"]), _verdict(a["verdict"])])
+                + note + "</div>", unsafe_allow_html=True)
 
 
 def _how(rec: dict) -> None:
