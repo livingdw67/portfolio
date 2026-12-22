@@ -162,7 +162,7 @@ answered = RUNS[RUNS["route"].isin(["forecast", "staffing", "both"])]
 tool_errors = sum(t["error"] for tools in RUNS["tools"] for t in tools)
 with st.container(horizontal=True):
     st.metric("Tests passed", f"{int(RUNS['passed'].sum())} of {len(RUNS)}", border=True,
-              help=f"{latest['passed']} under the first validator; see What the tests caught, below.")
+              help="See What the tests caught, below.")
     st.metric("Cost of all 30 questions", f"${latest['cost_usd']:.2f}", border=True)
     st.metric("Typical answer time", f"{answered['seconds'].median():.1f} s", border=True,
               help="Median over the questions that reached the specialists. Answers stream, so text starts sooner.")
@@ -257,8 +257,8 @@ with tab_out:
                "converted (9pm is 21), and whole numbers from 0 to 10 pass as counting words. The rules are "
                "permissive on purpose: they catch numbers the model invented, but a wrong number can slip through when it "
                "happens to equal a difference or percent change. Edit the draft and see what it flags.")
-    example = {"park": "Islands of Adventure", "date": "2026-10-31", "crowd_score": 61, "typical_error": 15,
-               "queue_times_forecast": 47, "average_next_month": 47, "opens": "9:00", "closes": "21:00"}
+    example = {"park": "Islands of Adventure", "date": "2027-01-02", "crowd_score": 79, "typical_error": 15,
+               "average_next_month": 68, "opens": "9:00", "closes": "21:00"}
     c1, c2 = st.columns([1, 1.3], gap="large")
     with c1:
         st.markdown("**Example tool output**")
@@ -266,9 +266,9 @@ with tab_out:
     with c2:
         draft = st.text_area(
             "Draft answer", height=170,
-            value="Islands of Adventure should be busy on Saturday, 2026-10-31, with a crowd score of 61, 14 points above "
-                  "queue-times' forecast of 47 and about 30% above the average for the coming month. Expect around 90 "
-                  "minutes at the busiest ride. The park is open until 9pm.")
+            value="Islands of Adventure should be busy on Saturday, 2027-01-02, with a crowd score of 79, 11 points above "
+                  "the average of 68 for the coming month and about 16% higher. Expect around 120 minutes at the busiest "
+                  "ride. The park is open until 9pm.")
         spans = number_spans(draft, [example])
         parts, pos = [], 0
         for s, e, how in spans:
@@ -291,15 +291,28 @@ with tab_out:
 # ----------------------------------------------------------------------------- history
 st.subheader("What the tests caught")
 first = DATA["history"][0]
+regraded = next(r for r in DATA["history"] if r.get("regraded_with_fixed_validator"))
+misses = RUNS[~RUNS["passed"]]
 st.markdown(
-    f"The first full run passed **{first['passed']} of {first['questions']}** and showed three problems: a date past the "
-    "end of the forecast wasn't routed as unanswerable, the writer couldn't see when a tool returned an error, and the "
-    "validator rejected dates the user had typed. After the fixes, the run above passed "
-    f"**{latest['passed']} of {latest['questions']}** under the old validator. Because every turn is saved as a checkpoint, "
-    "the answers could be regraded with the fixed validator without paying for new model calls: "
-    f"**{latest.get('regraded_with_fixed_validator', '').replace('/', ' of ')}**. Grading is deterministic, with no model "
-    "judge: route, tools, grounding and errors are all checked by code."
+    f"The first full run, in October, passed **{first['passed']} of {first['questions']}** and showed three problems: a "
+    "date past the end of the forecast wasn't routed as unanswerable, the writer couldn't see when a tool returned an "
+    "error, and the validator rejected dates the user had typed. After the fixes, the rerun passed "
+    f"**{regraded['passed']} of {regraded['questions']}** under the old validator. Because every turn is saved as a "
+    "checkpoint, the answers could be regraded with the fixed validator without paying for new model calls: "
+    f"**{regraded['regraded_with_fixed_validator'].replace('/', ' of ')}**."
 )
+if latest is not regraded:
+    st.markdown(
+        f"The run above is a fresh one on the forecast of {DATA['run'][:4]}-{DATA['run'][4:6]}-{DATA['run'][6:8]}. The "
+        "questions about Thanksgiving, Black Friday and Halloween Horror Nights moved to dates inside the new forecast "
+        "window, and the one about a date past the forecast moved to June 2027, since March 2027 is now covered. It passed "
+        f"**{latest['passed']} of {latest['questions']}**"
+        + (". Its miss: asked how much worse waits get if the crowd is 20 points over the forecast, the staffing planner "
+           "quoted the plan's built-in 15-point case instead of running the what-if."
+           if list(misses["id"]) == ["s03"] else
+           f"; the misses are unticked in the table below ({', '.join(misses['id'])})." if len(misses) else ".")
+    )
+st.markdown("Grading is deterministic, with no model judge: route, tools, grounding and errors are all checked by code.")
 with st.expander("All 30 questions", icon=":material/table:"):
     table = RUNS.assign(tools_called=RUNS["tools"].map(lambda ts: ", ".join(t["tool"] + (" (error)" if t["error"] else "") for t in ts)),
                         route_name=RUNS["route"].map(ROUTE_NAMES), cents=RUNS["cost_usd"] * 100)

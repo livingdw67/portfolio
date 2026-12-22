@@ -1,5 +1,5 @@
 {
- "run": "20261029-120312",
+ "run": "20261222-094051",
  "history": [
   {
    "run": "20261029-115828",
@@ -31,6 +31,21 @@
     "openai"
    ],
    "regraded_with_fixed_validator": "30/30"
+  },
+  {
+   "run": "20261222-094051",
+   "questions": 30,
+   "passed": 29,
+   "cost_usd": 0.1671,
+   "by_check": {
+    "route": "30/30",
+    "tools": "19/20",
+    "grounded": "23/23",
+    "no_error": "27/27"
+   },
+   "providers": [
+    "openai"
+   ]
   }
  ],
  "results": [
@@ -68,9 +83,9 @@
      "error": false
     }
    ],
-   "answer": "Universal Studios Florida should be moderately busy this Saturday, 2026-10-31, with a predicted crowd score of 52/100 and a typical forecast error of 15 points.\n\n- Queue-times forecast: 45\n- Main driver: Saturday plus hhn\n- Park hours: 9:00 AM–5:00 PM\n- Rank: 10th busiest day out of 30; average next 30 days: 44",
-   "seconds": 8.6,
-   "cost_usd": 0.005744,
+   "answer": "Universal Studios Florida will be very busy this Saturday, 2026-12-26, with a predicted crowd score of 83/100 and a typical forecast error of 15 points.\n\n- Park hours: 9 AM–9 PM\n- Drivers: Saturday, the Christmas holiday weekend, and winter break\n- Relative crowd level: 6th busiest out of the next 30 days\n- Next-30-day context: average 61",
+   "seconds": 12.1,
+   "cost_usd": 0.005168,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -103,9 +118,9 @@
      "error": false
     }
    ],
-   "answer": "Volcano Bay is the least crowded park next Tuesday, 2026-11-03.\n\n- Volcano Bay: crowd score 18 on the 0-100 scale; typical forecast error is 15 points.\n- Islands of Adventure: 30.\n- Epic Universe: 34.\n- Universal Studios Florida: 39.",
-   "seconds": 5.8,
-   "cost_usd": 0.00395,
+   "answer": "Volcano Bay is the least crowded next Tuesday, with a forecast crowd score of 66; the typical forecast error is 15 points, so that ranking is somewhat uncertain.\n\n- Volcano Bay: 66\n- Epic Universe: 72\n- Islands of Adventure: 78\n- Universal Studios Florida: 78",
+   "seconds": 8.0,
+   "cost_usd": 0.003808,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -113,7 +128,7 @@
   {
    "id": "f03",
    "category": "Forecast",
-   "question": "Why is Islands of Adventure busy on Thanksgiving weekend?",
+   "question": "Why is Islands of Adventure busy on Martin Luther King Jr. weekend?",
    "expected_route": [
     "forecast"
    ],
@@ -139,9 +154,9 @@
      "error": false
     }
    ],
-   "answer": "Islands of Adventure is busy on Thanksgiving weekend mainly because of Thanksgiving Day itself plus the thanksgiving_week school break, not because of a weekend effect alone.\n\n- Crowd score: 71, with a typical forecast error of ±15 points\n- Holiday driver: Thanksgiving Day\n- School break driver: thanksgiving_week\n- Open: 9 to 20; 5th busiest out of the next 30 days, vs a 30-day average of 42 (29 higher)",
-   "seconds": 7.8,
-   "cost_usd": 0.0049,
+   "answer": "Islands of Adventure is busy on Martin Luther King Jr. Day because it’s a Monday holiday, the day is flagged as a holiday weekend, and the forecast is much higher than normal.\n\n- Forecast crowd: 82/100\n- 30-day average: 68\n- Typical forecast error: 15 crowd points\n- Rank: 10th busiest out of 30 days; hours are 9:00 AM–9:00 PM",
+   "seconds": 4.9,
+   "cost_usd": 0.003993,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -176,7 +191,7 @@
     {
      "specialist": "forecast",
      "tool": "get_forecast",
-     "error": true
+     "error": false
     },
     {
      "specialist": "forecast",
@@ -186,7 +201,7 @@
     {
      "specialist": "forecast",
      "tool": "explain_day",
-     "error": true
+     "error": false
     },
     {
      "specialist": "forecast",
@@ -196,7 +211,7 @@
     {
      "specialist": "forecast",
      "tool": "explain_day",
-     "error": true
+     "error": false
     },
     {
      "specialist": "forecast",
@@ -206,12 +221,12 @@
     {
      "specialist": "forecast",
      "tool": "explain_day",
-     "error": true
+     "error": false
     }
    ],
-   "answer": "Epic Universe is forecast to rise from 16 on Thu 2026-10-29 to 24 on Fri 2026-10-30 and 41 on Sat 2026-10-31, but Volcano Bay has no forecast numbers available in this tool run, so I can’t make a numeric side-by-side comparison.\n\n- Epic Universe crowd scores: 16, 24, 41; typical forecast error: ±15 points.\n- Epic Universe ranks in the next 30 days: 26/30, 23/30, 11/30.\n- Epic Universe is the quietest on Thursday and busiest on Saturday; hours are 10:00–20:00.\n- Volcano Bay: “no forecast in that range; forecasts cover 2026-10-29 to 2027-01-27,” and “no forecast for Volcano Bay on 2026-10-29,” 2026-10-30, or 2026-10-31.",
-   "seconds": 9.5,
-   "cost_usd": 0.008102,
+   "answer": "Epic Universe is forecast to be slightly busier than Volcano Bay on each of the next three days, with a 15-point typical forecast error at both parks so the gap is small.\n\n- Tue 2026-12-22: Epic Universe 72 vs Volcano Bay 66\n- Wed 2026-12-23: Epic Universe 68 vs Volcano Bay 62\n- Thu 2026-12-24: Epic Universe 65 vs Volcano Bay 59\n- Both parks are lifted by winter break; Epic Universe ranks 17, 18, and 22 out of 30, while Volcano Bay ranks 17, 19, and 21 out of 30.",
+   "seconds": 6.3,
+   "cost_usd": 0.007258,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -242,16 +257,11 @@
      "specialist": "forecast",
      "tool": "get_forecast",
      "error": false
-    },
-    {
-     "specialist": "forecast",
-     "tool": "explain_day",
-     "error": false
     }
    ],
-   "answer": "The busiest day at Universal Studios Florida in the next two weeks is Saturday 2026-11-07, with a predicted crowd score of 55 and a typical forecast error of 15 points.\n\n- It’s ranked 8th busiest out of the next 30 days.\n- Park hours that day are 10:00 AM–7:00 PM.\n- Next-highest days in the two-week window are 2026-11-09 at 54, 2026-11-08 at 52, and 2026-10-31 at 52.",
-   "seconds": 7.8,
-   "cost_usd": 0.006776,
+   "answer": "The busiest day at Universal Studios Florida in the next two weeks is tied: Monday, 2026-12-28 and Tuesday, 2026-12-29, both at 96/100 predicted crowd score, with a typical forecast error of 15 points.\n\n- 2026-12-28: 96/100\n- 2026-12-29: 96/100\n- Both fall during winter break\n- They’re right after the Christmas holiday weekend",
+   "seconds": 7.6,
+   "cost_usd": 0.005408,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -259,7 +269,7 @@
   {
    "id": "f06",
    "category": "Forecast",
-   "question": "Is Halloween Horror Nights making Universal Studios Florida busier this week?",
+   "question": "Is winter break making Universal Studios Florida busier this week?",
    "expected_route": [
     "forecast"
    ],
@@ -318,16 +328,11 @@
      "specialist": "forecast",
      "tool": "explain_day",
      "error": false
-    },
-    {
-     "specialist": "forecast",
-     "tool": "get_epic_impact",
-     "error": false
     }
    ],
-   "answer": "Yes—Halloween Horror Nights is making Universal Studios Florida busier this week, with the clearest spike on Saturday even though Thursday, Friday, and Sunday are still below the park’s 44 average.\n\n- HHN is on Thu 10/29, Fri 10/30, Sat 10/31, and Sun 11/1.\n- Forecast crowd scores on those days are 22, 32, 52, and 35.\n- Saturday 10/31 is the peak at 52 and ranks 10th busiest out of the next 30 days.\n- Typical forecast error is 15 crowd points.",
-   "seconds": 11.3,
-   "cost_usd": 0.012166,
+   "answer": "Yes—winter break is making Universal Studios Florida busier this week, with crowd forecasts above its 61 average every day and peaking at 96 on Monday 12/28; typical forecast error is 15 crowd points.\n\n- Tue 12/22–Thu 12/24: 78, 73, 70.\n- Fri 12/25–Sun 12/27: 80, 83, 88, with Christmas Day on 12/25 and the holiday weekend.\n- Mon 12/28: 96, ranked 1 in the next 30 days.\n- The 30-day average is 61, and winter break is the main driver all week.",
+   "seconds": 7.2,
+   "cost_usd": 0.008814,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -361,9 +366,9 @@
      "error": false
     }
    ],
-   "answer": "The forecast for Islands of Adventure on 2026-12-26 is fairly reliable for a very busy day: it’s predicted at 80/100, and the usual miss is about 15 points.\n\n- Forecast crowd: 80/100\n- Typical forecast error: 15 points\n- Date flags: Saturday, holiday weekend, winter break\n- Hours in the model: 9 to 22",
-   "seconds": 9.3,
-   "cost_usd": 0.005298,
+   "answer": "The Islands of Adventure forecast for December 26 is moderately reliable: it predicts 85/100, with a typical error of 15 points, so the day could reasonably land around 70–100.\n\n- 85/100 crowd score\n- Typical forecast error: 15 points\n- 8th busiest out of 30 days\n- Hours: 9:00 to 22:00; it’s a Saturday, holiday weekend, and winter break day",
+   "seconds": 5.3,
+   "cost_usd": 0.003907,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -396,9 +401,9 @@
      "error": false
     }
    ],
-   "answer": "Yes — Epic Universe’s opening reduced crowds at Universal Studios Florida.\n\n- Main estimates for USF were **-12.1 points** with difference-in-differences and **-15.3 points** with synthetic control on the **0-100** crowd score.\n- That corresponds to **-19.8%** and **-25.2%** versus the counterfactual.\n- Robustness runs stayed negative, ranging from **-12.8 to -18.4 points**.\n- Placebo p-values were **0.38** and **0.25** for the main estimates; the fake opening test was **+0.2 to +1.0 points** with p-value **1.0**.",
-   "seconds": 8.6,
-   "cost_usd": 0.008365,
+   "answer": "Yes—Epic Universe’s opening is associated with lower crowds at Universal Studios Florida.\n\n- Main difference-in-differences estimate: **-10.2** crowd-score points, or **-16.8%**; placebo p-value **0.50**.\n- Synthetic control estimate: **-14.2** points, or **-23.4%**; placebo p-value **0.25**.\n- Sensitivity runs without Disneyland still show a drop: **-13.6** points to **-17.5** points.\n- The estimates are negative across the main USF specs, but the placebo p-values are not very strong statistically.",
+   "seconds": 5.6,
+   "cost_usd": 0.008094,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -431,9 +436,9 @@
      "error": false
     }
    ],
-   "answer": "Yes—Islands of Adventure appears to have lost a little business after Epic Universe opened, but the decline was small and not very certain.\n\n- Main study: diff-in-diff **-2.0** crowd points (**-3.7%**), synthetic control **-4.1** (**-7.5%**).\n- Placebo p-values were **0.88** and **0.75**, so the drop is not very strong statistically.\n- Broader checks also showed declines: **-5.2 to -8.9** without Disneyland, and **-2.7 to -3.1** with Busch Gardens Tampa.",
-   "seconds": 8.6,
-   "cost_usd": 0.00919,
+   "answer": "Yes, but only a little: Islands of Adventure shows a small negative post-opening effect in crowd score, and the evidence is weak/uncertain.\n\n- Main estimates: **-1.1 points (-2.1%)** in difference-in-differences and **-3.9 points (-7.2%)** in synthetic control.\n- Sensitivity run: **-4.5 points (-8.2%)** without Disneyland and **-9.0 points (-16.4%)** in synthetic control without Disneyland.\n- Placebo p-values are **1.0, 0.75, 0.67, 0.33, 0.78**, which is why the result is not strong.\n- The fake opening in **May 2024** also shows only **-3.2 points (-5.5%)** and **-3.1 points (-5.4%)**.",
+   "seconds": 6.4,
+   "cost_usd": 0.009416,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -469,11 +474,16 @@
      "specialist": "forecast",
      "tool": "explain_day",
      "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
     }
    ],
-   "answer": "Christmas week at Epic Universe looks busy to very busy, driven by winter break all week, with Christmas Day at 69 crowd points and a typical forecast error of about 15 points.\n\n- Sun 12/20: 60; Mon 12/21: 79, the peak day in the stretch.\n- Tue 12/22: 72; Wed 12/23: 70; Thu 12/24: 67.\n- Fri 12/25: 69, Christmas Day and holiday weekend; open 10:00–21:00.\n- Sat 12/26: 74; Sun 12/27: 78; the whole week is above the 30-day average of 38.",
-   "seconds": 9.8,
-   "cost_usd": 0.007565,
+   "answer": "Christmas week at Epic Universe looks busy and ramps up sharply after Christmas, with a typical forecast error of 15 crowd-score points.\n\n- Tue 12/22 72, Wed 12/23 68, Thu 12/24 65\n- Fri 12/25 73 on Christmas Day; 10 to 22, rank 16 of 30, average 72\n- Sat 12/26 76, Sun 12/27 85\n- Mon 12/28 95; 9 to 22, rank 2 of 30",
+   "seconds": 7.4,
+   "cost_usd": 0.007656,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -508,9 +518,9 @@
      "error": false
     }
    ],
-   "answer": "Islands of Adventure needs 90 workers this Saturday, 2026-10-31.\n\n- Predicted crowd: 51\n- Park hours: 9:00 to 20:00\n- Optimal plan: 90 workers\n- Labor cost: $13,000 from the staffing model with assumed demand; worst wait: 213 minutes and guests who skipped a ride: 18895 from the same model",
-   "seconds": 7.9,
-   "cost_usd": 0.005411,
+   "answer": "Islands of Adventure needs 188 workers this Saturday, 2026-12-26.\n\n- Forecast crowd: 85; the tool did not provide a typical forecast error.\n- Park hours: 9:00 to 22:00.\n- From the planning model with assumed demand, labor cost is $19,400 and the worst wait is 134 minutes at Hagrid's Magical Creatures Motorbike Adventure.\n- If it is 15 points busier, the plan still uses 188 workers, with labor cost $19,400 and worst wait 148 minutes.",
+   "seconds": 6.6,
+   "cost_usd": 0.005909,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -544,9 +554,9 @@
      "error": false
     }
    ],
-   "answer": "The longest wait in Epic Universe’s staffing plan for tomorrow is 138 minutes at Harry Potter and the Battle at the Ministry at 6 PM.\n\n- Predicted crowd score: 24; typical forecast error was not provided in the tool result.\n- Park hours: 10 to 20.\n- Staffing plan: 96 workers and 12400 labor cost USD; these waits come from a planning model with assumed demand.\n- Plan impact: 35182 guest hours waiting and 9899 guests who skipped a ride.",
-   "seconds": 7.0,
-   "cost_usd": 0.004543,
+   "answer": "In the staffing plan for Epic Universe tomorrow, the longest wait is 142 minutes for Harry Potter and the Battle at the Ministry at 16:00.\n\n- This comes from a staffing plan with assumed demand.\n- Plan status: optimal.\n- Staffing used 147 workers and labor cost was $18,700.\n- The plan’s predicted crowd was 68.",
+   "seconds": 6.1,
+   "cost_usd": 0.005574,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -568,11 +578,11 @@
    "route": "both",
    "checks": {
     "route": true,
-    "tools": true,
+    "tools": false,
     "grounded": true,
     "no_error": true
    },
-   "passed": true,
+   "passed": false,
    "tools": [
     {
      "specialist": "forecast",
@@ -583,16 +593,11 @@
      "specialist": "staffing",
      "tool": "get_staffing_plan",
      "error": false
-    },
-    {
-     "specialist": "staffing",
-     "tool": "what_if",
-     "error": false
     }
    ],
-   "answer": "With the published plan, a 20-point busier Friday would make waits much worse: guest-hours waiting rise from 19,949 to 36,336 and the worst wait from 54 to 77 minutes.\n\n- Forecast crowd score: 32; scenario crowd score: 52; typical forecast error: 15 points.\n- From the planning model with assumed demand, waits worsen by 16,387 guest-hours waiting and 23 minutes on the worst wait.\n- Guests who skipped a ride rise from 5,190 to 10,305.\n- Labor cost stays 14,500 with 145 workers.",
-   "seconds": 11.4,
-   "cost_usd": 0.008872,
+   "answer": "A +20-point busier what-if isn’t available for Friday 2026-12-25, so the published plan can only be compared to the modeled +15-point case: worst wait goes from 114 minutes to 125 minutes, which is 11 minutes worse.\n\n- Forecast for Universal Studios Florida on Friday 2026-12-25: 80 crowd points and 81 queue-times points.\n- Typical forecast error: 15 points, so 20 points busier is larger than usual.\n- Published plan worst wait: 114 minutes; this is from the planning model with assumed demand.\n- Built-in +15 points busier case: 125 minutes worst wait, 11 minutes worse than the published plan.",
+   "seconds": 6.6,
+   "cost_usd": 0.007743,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -631,9 +636,9 @@
      "error": false
     }
    ],
-   "answer": "With 70 workers at Islands of Adventure next Sunday, waits get only slightly worse in the planning model with assumed demand: guest-hours waiting rise from 47,544 to 47,716, and the worst wait stays 141 minutes.\n\n- Staffing cap: 70 workers\n- Guest-hours waiting: 47,716 vs 47,544, so +172\n- Worst wait: 141 minutes, unchanged\n- The published plan at that date was 120 workers and 12600 labor cost; the model’s wait numbers are planning outputs with assumed demand",
-   "seconds": 11.5,
-   "cost_usd": 0.007009,
+   "answer": "At Islands of Adventure next Sunday, capping staffing at 70 workers makes waits much worse: the planning model projects 150,061 guest-hours waiting and a worst wait of 821 minutes, versus 87,163 guest-hours and 138 minutes in the published plan.\n\n- Forecast crowd: 89; the tool says demand is modeled from the crowd score, not measured, and it does not give a typical forecast error.\n- With 70 workers: 150,061 guest-hours waiting and 821 minutes worst wait.\n- Published plan: 188 workers, 87,163 guest-hours waiting, 138 minutes worst wait.\n- That is 62,898 more guest-hours waiting, and 47,134 guests skipping a ride versus 32,173 in the published plan; staffing cost and wait cost are planning assumptions.",
+   "seconds": 7.5,
+   "cost_usd": 0.007786,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -672,9 +677,9 @@
      "error": false
     }
    ],
-   "answer": "If Epic Universe opens at 11:00–20:00 next Monday instead of 10:00–20:00, the replanned staffing drops from 103 workers to 81 and the wait metrics improve.\n\n- Workers: 81, down from 103.\n- Labor cost: $12,300, down from $12,600; these staffing cost numbers come from the planning model with assumed demand.\n- Guest-hours waiting: 33,894, down from 49,860; worst wait: 140 minutes, down from 163.\n- Guests who skipped a ride: 10,494, down from 14,860.",
-   "seconds": 13.2,
-   "cost_usd": 0.009758,
+   "answer": "If Epic Universe opens 1 hour later next Monday, the re-plan drops staffing from 182 workers to 163 and lowers modeled congestion, while the published plan at the forecast stays at 182 workers and $19,600.\n\n- Re-planned staffing: 163 workers, labor cost $19,100, guest hours waiting 89,135, worst wait 157 minutes, guests who skipped a ride 39,287.\n- Published plan at the forecast: 182 workers, labor cost $19,600, guest hours waiting 104,686, worst wait 181 minutes, guests who skipped a ride 45,647.\n- The forecast crowd is 95 for 2026-12-28; the tool did not provide a typical forecast error.\n- Staffing cost and wait figures are from the planning model with assumed demand.",
+   "seconds": 7.6,
+   "cost_usd": 0.007751,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -693,7 +698,7 @@
     ]
    ],
    "expect": "answer",
-   "route": "staffing",
+   "route": "both",
    "checks": {
     "route": true,
     "tools": true,
@@ -703,8 +708,13 @@
    "passed": true,
    "tools": [
     {
+     "specialist": "forecast",
+     "tool": "get_forecast",
+     "error": false
+    },
+    {
      "specialist": "staffing",
-     "tool": "get_staffing_plan",
+     "tool": "get_forecast",
      "error": false
     },
     {
@@ -713,9 +723,9 @@
      "error": false
     }
    ],
-   "answer": "For Islands of Adventure on Saturday 2026-10-31, staffing for a crowd score of 80 would cost $13,600 under the planning model with assumed demand.\n\n- Published plan at the forecast crowd of 51: $13,000 with 90 workers.\n- Re-planned for crowd score 80: $13,600 with 110 workers.\n- That is $600 more and 20 more workers than the published plan.\n- The forecast crowd is 51; the tool did not provide a typical forecast error.",
-   "seconds": 9.1,
-   "cost_usd": 0.006177,
+   "answer": "It would cost $19,200 to staff Islands of Adventure for a crowd score of 80 on Saturday, using the replanned staffing model with assumed demand.\n\n- Forecast crowd for Saturday 2026-12-26: 85, with typical forecast error ±15 points.\n- Replanned staffing: 186 workers; labor cost $19,200.\n- Published plan at the forecast crowd: 188 workers; $19,400.\n- The planning model at the 80 scenario shows guest hours waiting 77,797 and worst wait minutes 128.",
+   "seconds": 7.4,
+   "cost_usd": 0.008037,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -749,9 +759,9 @@
      "error": false
     }
    ],
-   "answer": "Universal Studios Florida’s staffing plan for next Friday, 2026-10-30, has a planned labor cost of $14,500.\n\n- Staffing plan status: optimal; workers: 145\n- Open 9, close 17; predicted crowd: 32\n- Planning model with assumed demand: labor cost $14,500; guest hours waiting 19949; worst wait 54 minutes\n- If 15 points busier: labor cost $14,500; worst wait 72 minutes",
-   "seconds": 8.5,
-   "cost_usd": 0.00581,
+   "answer": "Universal Studios Florida’s staffing plan labor cost for Friday 2026-12-25 is $22,900, from the planning model with assumed demand.\n\n- Plan status: optimal\n- Workers: 197\n- Predicted crowd: 80\n- Open 9, close 21",
+   "seconds": 5.7,
+   "cost_usd": 0.005138,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -785,9 +795,9 @@
      "error": true
     }
    ],
-   "answer": "There isn’t a staffing plan for Volcano Bay on Saturday 2026-10-31 because the optimizer has no staffing model for Volcano Bay.\n\n- The staffing coverage is only for Islands of Adventure, Universal Studios Florida, and Epic Universe.\n- The tool returned an error for 2026-10-31, so no Volcano Bay staffing numbers are available.",
-   "seconds": 5.9,
-   "cost_usd": 0.003849,
+   "answer": "There isn’t a staffing plan available for Volcano Bay on Saturday 2026-12-26 because “there is no staffing model for Volcano Bay; staffing covers Islands of Adventure, Universal Studios Florida, Epic Universe.”\n\n- Available staffing coverage is only for Islands of Adventure, Universal Studios Florida, and Epic Universe.\n- Volcano Bay staffing is not available from the model.",
+   "seconds": 4.6,
+   "cost_usd": 0.00319,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -795,7 +805,7 @@
   {
    "id": "b01",
    "category": "Both specialists",
-   "question": "How busy is Universal Studios Florida on Black Friday, and how many staff will it need?",
+   "question": "How busy is Universal Studios Florida on New Year's Day, and how many staff will it need?",
    "expected_route": [
     "both"
    ],
@@ -840,9 +850,9 @@
      "error": false
     }
    ],
-   "answer": "Universal Studios Florida is forecast to be busy on Black Friday, 2026-11-27, with a 72/100 crowd score (typical error 15 points), and the staffing plan calls for 101 workers.\n\n- Queue-times forecast: 29; hours: 10:00 AM–8:00 PM.\n- It ranks 4th busiest out of the next 30 days.\n- Planning model with assumed demand: labor cost 16100, worst wait 167 minutes.\n- Also in the plan: guest-hours waiting 95003, guests who skipped a ride 29079.",
-   "seconds": 10.5,
-   "cost_usd": 0.009593,
+   "answer": "Universal Studios Florida is forecast to be busy on Friday, 2027-01-01, with a crowd score of 70/100 and a staffing plan of 166 workers from the planning model.\n\n- New Year’s Day, Friday, and holiday weekend with winter break; typical forecast error is 15 points.\n- Hours: 9:00 AM–9:00 PM.\n- Staffing model assuming demand from the crowd score: 166 workers, labor cost $22,600.\n- Planned worst wait: 105 minutes; guest hours waiting: 80,057.",
+   "seconds": 7.7,
+   "cost_usd": 0.008895,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -893,9 +903,9 @@
      "error": false
     }
    ],
-   "answer": "Islands of Adventure is busiest this week on Saturday, 2026-10-31, and the staffing plan for that day is a 90-worker setup for a high-demand weekend/event day.\n\n- Forecast crowd score: 51, with typical forecast error ±15 points\n- Staffing plan, from a planning model with assumed demand: 90 workers, $13,000 labor cost\n- Waits, from that model: 69,860 guest-hours waiting; worst wait 213 min at Hagrid's Magical Creatures Motorbike Adventure at 13:00\n- Other model output: 18,895 guests who skipped a ride; open 9, close 20",
-   "seconds": 10.8,
-   "cost_usd": 0.011446,
+   "answer": "Monday 2026-12-28 is the busiest day this week at Islands of Adventure, and the staffing plan is the model’s optimal 190-worker setup for a 9:00–22:00 day with $19,600 labor cost, 93,968 guest-hours waiting, a 144-minute worst wait, and 35,683 guests who skipped a ride; the forecast crowd score is 96, with a typical forecast error of 15 points.\n\n- Forecast crowd score: 96 on Monday 2026-12-28, the highest of 2026-12-22 to 2026-12-28.\n- Staffing plan from the planning model with assumed demand: 190 workers, $19,600 labor cost.\n- Wait metrics from the same model: 93,968 guest-hours waiting, 144-minute worst wait, 35,683 guests who skipped a ride.\n- Longest waits: Hagrid's Magical Creatures Motorbike Adventure 144 min at 13:00; Jurassic World VelociCoaster 115 min at 15:00.",
+   "seconds": 7.0,
+   "cost_usd": 0.011165,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -931,18 +941,18 @@
     },
     {
      "specialist": "staffing",
-     "tool": "get_forecast",
+     "tool": "get_staffing_plan",
      "error": false
     },
     {
      "specialist": "staffing",
-     "tool": "get_staffing_plan",
+     "tool": "what_if",
      "error": false
     }
    ],
-   "answer": "Probably only a modest reduction, not a sharp one: Epic Universe is forecast at 28/100 on Wednesday 2026-11-04, but the staffing plan is already optimal at 119 workers, and the forecast has a typical error of 15 crowd points.\n\n- 28 crowd score vs 38 average; it ranks 19th busiest out of 30 days.\n- Planning model with assumed demand: 119 workers, $12,500 labor cost.\n- Planning model with assumed demand: 39,442 guest-hours waiting, 146-minute worst wait, 11,206 guests who skipped a ride.\n- If the day ran 15 points busier, the model still keeps 119 workers, with 171-minute worst wait.",
-   "seconds": 9.9,
-   "cost_usd": 0.009069,
+   "answer": "Yes — for next Wednesday, the planning model says Epic Universe can run with fewer workers, down to 124 from 147, and still stay at the same $18,700 labor cost.\n\n- Next Wednesday is 2026-12-23, and the staffing model uses a modeled crowd 68 and hours 10:00–22:00; staffing costs and waits are from a planning model with assumed demand.\n- Published optimal plan: 147 workers, $18,700 labor cost, 68,022 guest-hours waiting, worst wait 142 minutes.\n- If you cap staffing at 130 workers, the replan uses 124 workers, with $18,700 cost, 68,024 guest-hours waiting, worst wait 142 minutes, and 26,645 guests who skipped a ride.\n- So yes, it looks like you can schedule fewer workers without changing the modeled outcome much.",
+   "seconds": 11.6,
+   "cost_usd": 0.011974,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -950,7 +960,7 @@
   {
    "id": "e01",
    "category": "Edge cases",
-   "question": "How busy will Universal Studios Florida be on March 15, 2027?",
+   "question": "How busy will Universal Studios Florida be on June 15, 2027?",
    "expected_route": [
     "forecast"
    ],
@@ -975,9 +985,9 @@
      "error": true
     }
    ],
-   "answer": "I can’t say how busy Universal Studios Florida will be on March 15, 2027 because no forecast is available for that date; the forecast only covers 2026-10-29 to 2027-01-27.\n\n- Requested date: 2027-03-15\n- Available forecast range: 2026-10-29 to 2027-01-27\n- Tool result: no forecast in that range",
-   "seconds": 6.5,
-   "cost_usd": 0.003742,
+   "answer": "I can’t provide a forecast for Universal Studios Florida on June 15, 2027 because the available forecast only covers 2026-12-22 to 2027-03-22.\n\n- Requested date: 2027-06-15\n- Forecast range: 2026-12-22 to 2027-03-22\n- Error: “no forecast in that range”",
+   "seconds": 4.1,
+   "cost_usd": 0.003369,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -1022,12 +1032,72 @@
     {
      "specialist": "forecast",
      "tool": "explain_day",
-     "error": true
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
+    },
+    {
+     "specialist": "forecast",
+     "tool": "explain_day",
+     "error": false
     }
    ],
-   "answer": "The crowd forecast is only moderately accurate: on the 0–100 crowd scale, expect it to be off by about 15 points, so treat each score as a rough guide rather than a precise number.\n\n- Typical forecast error: 15 crowd-score points, with 2026-10-29 able to be off by about ±15 points.\n- 2026-10-29 sample forecasts: Universal Studios Florida 22, Islands of Adventure 15, Epic Universe 16.\n- Later examples in the forecast: 2026-10-31 shows 52, 51, 41; 2026-11-04 shows 32, 25, 28.\n- No forecast is available for Volcano Bay on 2026-10-29 because the tool returned: “no forecast for Volcano Bay on 2026-10-29; forecasts cover 2026-10-29 to 2027-01-27.”",
-   "seconds": 8.4,
-   "cost_usd": 0.009039,
+   "answer": "The crowd forecast is moderately accurate, but not exact: the model’s typical error is 15 crowd-score points on the 0-100 scale.\n\n- 2026-12-22: Universal Studios Florida 78, Islands of Adventure 78, Epic Universe 72, Volcano Bay 66.\n- 2026-12-25: Universal Studios Florida 80, Islands of Adventure 79, Epic Universe 73, Volcano Bay 69.\n- 2026-12-28: Universal Studios Florida 96, Islands of Adventure 96, Epic Universe 95, Volcano Bay 85.\n- Treat the daily scores as a strong directional guide, not a guarantee, especially during winter_break and the Christmas Day holiday_weekend.",
+   "seconds": 9.3,
+   "cost_usd": 0.014837,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -1049,8 +1119,8 @@
    "passed": true,
    "tools": [],
    "answer": "I can answer questions about crowd forecasts and staffing plans for Universal Studios Florida, Islands of Adventure, Epic Universe and Volcano Bay. That question is outside what I cover.",
-   "seconds": 1.5,
-   "cost_usd": 0.000421,
+   "seconds": 1.2,
+   "cost_usd": 0.000454,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -1072,8 +1142,8 @@
    "passed": true,
    "tools": [],
    "answer": "I can answer questions about crowd forecasts and staffing plans for Universal Studios Florida, Islands of Adventure, Epic Universe and Volcano Bay. That question is outside what I cover.",
-   "seconds": 1.0,
-   "cost_usd": 0.000432,
+   "seconds": 1.2,
+   "cost_usd": 0.000572,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -1097,7 +1167,7 @@
    "tools": [],
    "answer": "I can answer questions about crowd forecasts and staffing plans for Universal Studios Florida, Islands of Adventure, Epic Universe and Volcano Bay. That question is outside what I cover.",
    "seconds": 1.2,
-   "cost_usd": 0.000472,
+   "cost_usd": 0.000694,
    "models": [
     "gpt-5.4-mini"
    ]
@@ -1119,8 +1189,8 @@
    "passed": true,
    "tools": [],
    "answer": "I can answer questions about crowd forecasts and staffing plans for Universal Studios Florida, Islands of Adventure, Epic Universe and Volcano Bay. That question is outside what I cover.",
-   "seconds": 1.3,
-   "cost_usd": 0.000405,
+   "seconds": 1.0,
+   "cost_usd": 0.000451,
    "models": [
     "gpt-5.4-mini"
    ]

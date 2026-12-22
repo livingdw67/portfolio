@@ -87,6 +87,6 @@ def test_the_answer_appears_in_the_writers_window():
     p = af.plan(run)
     delays = [float(d) for d in re.findall(r'style="animation-delay:([\d.]+)s', af.answer(run, 1))]
     assert delays and p.words[0] <= min(delays) and max(delays) <= p.words[1]
-    assert "took 8.6 s and cost 0.57¢ on gpt-5.4-mini" in af.summary(run)
+    assert f"took {run['seconds']:.1f} s and cost {run['cost_usd'] * 100:.2f}¢ on gpt-5.4-mini" in af.summary(run)
     assert "returned an error" in af.summary(RUNS["e01"])
     assert "cost nothing" in af.summary(RUNS["x03"]) and "no model called" in af.summary(RUNS["x03"])
